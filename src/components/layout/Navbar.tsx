@@ -13,7 +13,7 @@ const navLinks = [
   { name: "Modules", href: "/#modules" },
   { name: "Tout savoir", href: "/tout-savoir" },
   { name: "Bénéfices", href: "/#benefits" },
-  { name: "Contact", href: "/#contact" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
