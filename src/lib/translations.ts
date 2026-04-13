@@ -87,11 +87,36 @@ export type TranslationDict = {
     };
   };
   details: {
+    badge: string;
+    title: string;
+    titleAlt: string;
+    windows: {
+      title: string;
+      desc: string;
+      download: string;
+      loginTitle: string;
+      loginDesc: string;
+    };
+    mobile: {
+      title: string;
+      desc: string;
+      screens: {
+        dash: { title: string; desc: string };
+        grades: { title: string; desc: string };
+        chat: { title: string; desc: string };
+      };
+    };
     ctaTitle: string;
     ctaDesc: string;
     whatsapp: string;
     email: string;
     facebook: string;
+    summary: {
+      intuitive: { title: string; desc: string };
+      centralized: { title: string; desc: string };
+      multi: { title: string; desc: string };
+      secure: { title: string; desc: string };
+    };
   };
   legal: {
     privacy: { title: string; badge: string };
@@ -233,11 +258,36 @@ export const translations: Record<'fr' | 'en', TranslationDict> = {
       },
     },
     details: {
+      badge: "Immersion Visuelle",
+      title: "L'Interface Scolaire",
+      titleAlt: "La Plus Avancée.",
+      windows: {
+        title: "Version Windows Desktop",
+        desc: "Une interface native puissante pour une productivité administrative inégalée. Gérez votre établissement avec la sécurité et la fluidité de Windows.",
+        download: "Télécharger (.exe)",
+        loginTitle: "Interface de Connexion Moderne",
+        loginDesc: "Une première impression sécurisée et élégante pour votre administration.",
+      },
+      mobile: {
+        title: "L'École Mobile Réinventée",
+        desc: "Une application native fluide pour iOS et Android.",
+        screens: {
+          dash: { title: "Tableau de Bord", desc: "Vue d'ensemble en temps réel" },
+          grades: { title: "Saisie des Notes", desc: "Interface rapide pour enseignants" },
+          chat: { title: "Messagerie Directe", desc: "Communication fluide parents-école" },
+        },
+      },
       ctaTitle: "Prêt à transformer votre école ?",
       ctaDesc: "Contactez l'équipe ITSS DRC dès aujourd'hui pour une démo ou pour commencer votre installation.",
       whatsapp: "Discuter sur WhatsApp",
       email: "Envoyer un Email",
       facebook: "Suivez-nous sur Facebook",
+      summary: {
+        intuitive: { title: "Expérience Intuitive", desc: "Une prise en main en moins de 15 minutes." },
+        centralized: { title: "Vue Centralisée", desc: "Gérez vos sites d'un seul compte." },
+        multi: { title: "Multi-Plateforme", desc: "Synchro instantanée PC et Mobile." },
+        secure: { title: "Sécurité", desc: "Sauvegardes automatiques quotidiennes." },
+      },
     },
     legal: {
       privacy: { title: "Politique de Confidentialité", badge: "Protection des données" },
@@ -377,11 +427,36 @@ export const translations: Record<'fr' | 'en', TranslationDict> = {
       },
     },
     details: {
+      badge: "Visual Immersion",
+      title: "The School Interface",
+      titleAlt: "The Most Advanced.",
+      windows: {
+        title: "Windows Desktop Version",
+        desc: "A powerful native interface for unmatched administrative productivity. Manage your school with the security and fluidity of Windows.",
+        download: "Download (.exe)",
+        loginTitle: "Modern Login Interface",
+        loginDesc: "A secure and elegant first impression for your administration.",
+      },
+      mobile: {
+        title: "Mobile School Reinvented",
+        desc: "A smooth native application for iOS and Android.",
+        screens: {
+          dash: { title: "Dashboard", desc: "Real-time overview" },
+          grades: { title: "Grade Entry", desc: "Fast interface for teachers" },
+          chat: { title: "Direct Messaging", desc: "Smooth parent-school communication" },
+        },
+      },
       ctaTitle: "Ready to transform your school?",
       ctaDesc: "Contact the ITSS DRC team today for a demo or to begin your setup.",
       whatsapp: "Chat on WhatsApp",
       email: "Send an Email",
       facebook: "Follow us on Facebook",
+      summary: {
+        intuitive: { title: "Intuitive Experience", desc: "Get started in less than 15 minutes." },
+        centralized: { title: "Centralized View", desc: "Manage all sites from one account." },
+        multi: { title: "Multi-Platform", desc: "Instant PC and Mobile sync." },
+        secure: { title: "Security", desc: "Daily automatic backups." },
+      },
     },
     legal: {
       privacy: { title: "Privacy Policy", badge: "Data Protection" },

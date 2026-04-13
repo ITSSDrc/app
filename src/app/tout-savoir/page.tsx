@@ -26,9 +26,9 @@ export default function ToutSavoirPage() {
   const galleryImages = PlaceHolderImages.filter(img => img.id.startsWith("win") || img.id.startsWith("mob"));
 
   const mobileScreens = [
-    { img: mobImg1, title: "Tableau de Bord", desc: "Vue d'ensemble en temps réel" },
-    { img: mobImg2, title: "Saisie des Notes", desc: "Interface rapide pour enseignants" },
-    { img: mobImg3, title: "Messagerie Directe", desc: "Communication fluide parents-école" }
+    { img: mobImg1, title: t.details.mobile.screens.dash.title, desc: t.details.mobile.screens.dash.desc },
+    { img: mobImg2, title: t.details.mobile.screens.grades.title, desc: t.details.mobile.screens.grades.desc },
+    { img: mobImg3, title: t.details.mobile.screens.chat.title, desc: t.details.mobile.screens.chat.desc }
   ];
 
   return (
@@ -56,11 +56,11 @@ export default function ToutSavoirPage() {
 
         <div className="max-w-7xl mx-auto text-center space-y-8 relative z-10">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-primary text-sm font-bold border border-primary/20 animate-fade-in shadow-sm backdrop-blur-sm">
-            Immersion Visuelle
+            {t.details.badge}
           </div>
           <h1 className="text-4xl md:text-8xl font-headline font-bold text-primary animate-fade-in [animation-delay:200ms] leading-tight tracking-tight">
-            L'Interface Scolaire <br className="hidden md:block" />
-            <span className="text-muted-foreground">La Plus Avancée.</span>
+            {t.details.title} <br className="hidden md:block" />
+            <span className="text-muted-foreground">{t.details.titleAlt}</span>
           </h1>
         </div>
       </section>
@@ -74,15 +74,14 @@ export default function ToutSavoirPage() {
                 <div className="p-4 bg-secondary rounded-2xl text-primary shadow-sm">
                   <Monitor size={32} />
                 </div>
-                <h2 className="text-3xl md:text-5xl font-headline font-bold text-primary">Version Windows Desktop</h2>
+                <h2 className="text-3xl md:text-5xl font-headline font-bold text-primary">{t.details.windows.title}</h2>
               </div>
               <p className="text-muted-foreground max-w-2xl text-lg font-body leading-relaxed">
-                Une interface native puissante pour une productivité administrative inégalée. 
-                Gérez votre établissement avec la sécurité et la fluidité de Windows.
+                {t.details.windows.desc}
               </p>
             </div>
             <Button size="lg" className="rounded-xl h-14 font-bold shadow-lg transition-transform hover:scale-105">
-              <Download size={20} className="mr-2" /> Télécharger (.exe)
+              <Download size={20} className="mr-2" /> {t.details.windows.download}
             </Button>
           </div>
 
@@ -97,8 +96,8 @@ export default function ToutSavoirPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-10">
                 <div className="text-white">
-                  <h3 className="text-2xl font-bold font-headline">Interface de Connexion Moderne</h3>
-                  <p className="text-white/80">Une première impression sécurisée et élégante pour votre administration.</p>
+                  <h3 className="text-2xl font-bold font-headline">{t.details.windows.loginTitle}</h3>
+                  <p className="text-white/80">{t.details.windows.loginDesc}</p>
                 </div>
               </div>
             </div>
@@ -123,9 +122,9 @@ export default function ToutSavoirPage() {
                 <Smartphone size={36} />
               </div>
             </div>
-            <h2 className="text-3xl md:text-6xl font-headline font-bold text-primary tracking-tight">L'École Mobile Réinventée</h2>
+            <h2 className="text-3xl md:text-6xl font-headline font-bold text-primary tracking-tight">{t.details.mobile.title}</h2>
             <p className="text-muted-foreground text-lg md:text-xl max-w-3xl mx-auto font-body">
-              Une application native fluide pour iOS et Android.
+              {t.details.mobile.desc}
             </p>
           </div>
 
@@ -192,10 +191,10 @@ export default function ToutSavoirPage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
-              { icon: MousePointer2, title: "Expérience Intuitive", desc: "Une prise en main en moins de 15 minutes." },
-              { icon: Layout, title: "Vue Centralisée", desc: "Gérez vos sites d'un seul compte." },
-              { icon: Layers, title: "Multi-Plateforme", desc: "Synchro instantanée PC et Mobile." },
-              { icon: ShieldCheck, title: "Sécurité", desc: "Sauvegardes automatiques quotidiennes." }
+              { icon: MousePointer2, title: t.details.summary.intuitive.title, desc: t.details.summary.intuitive.desc },
+              { icon: Layout, title: t.details.summary.centralized.title, desc: t.details.summary.centralized.desc },
+              { icon: Layers, title: t.details.summary.multi.title, desc: t.details.summary.multi.desc },
+              { icon: ShieldCheck, title: t.details.summary.secure.title, desc: t.details.summary.secure.desc }
             ].map((feat, i) => (
               <Card key={i} className="p-10 border-none bg-secondary/50 rounded-[2.5rem] hover:bg-white hover:shadow-xl transition-all duration-500 animate-fade-in" style={{ animationDelay: `${i * 100}ms` }}>
                 <div className="bg-primary/5 p-4 rounded-2xl w-fit mb-8">
