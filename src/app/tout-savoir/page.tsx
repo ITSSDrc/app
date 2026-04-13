@@ -79,8 +79,8 @@ export default function ToutSavoirPage() {
                 <h2 className="text-3xl md:text-5xl font-headline font-bold text-primary">Version Windows Desktop</h2>
               </div>
               <p className="text-muted-foreground max-w-2xl text-lg font-body leading-relaxed">
-                Une interface multi-fenêtres puissante pour une productivité administrative inégalée. 
-                Gérez des milliers d'élèves avec la fluidité d'une application native.
+                Une interface native puissante pour une productivité administrative inégalée. 
+                Gérez votre établissement avec la sécurité et la fluidité de Windows.
               </p>
             </div>
             <Button size="lg" className="rounded-xl h-14 font-bold shadow-lg transition-transform hover:scale-105">
@@ -92,15 +92,15 @@ export default function ToutSavoirPage() {
             <div className="lg:col-span-8 group relative overflow-hidden rounded-[2.5rem] border-[12px] border-secondary shadow-2xl animate-scale-in">
               <Image 
                 src={winImg1?.imageUrl || "/win-dash.png"} 
-                alt="Dashboard Windows" 
+                alt="Login Modern Windows" 
                 width={1200}
                 height={800}
                 className="object-cover transition-transform duration-1000 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-10">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-10">
                 <div className="text-white">
-                  <h3 className="text-2xl font-bold font-headline">Tableau de Bord Central</h3>
-                  <p className="text-white/80">Pilotez l'ensemble de votre école d'un seul coup d'œil.</p>
+                  <h3 className="text-2xl font-bold font-headline">Interface de Connexion Moderne</h3>
+                  <p className="text-white/80">Une première impression sécurisée et élégante pour votre administration.</p>
                 </div>
               </div>
             </div>

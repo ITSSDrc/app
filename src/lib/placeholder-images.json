@@ -14,9 +14,9 @@
     },
     {
       "id": "win-dash",
-      "description": "Capture d'écran Windows - Tableau de bord",
+      "description": "Capture d'écran Windows - Page de Connexion Moderne",
       "imageUrl": "/win-dash.png",
-      "imageHint": "software dashboard"
+      "imageHint": "windows login screen"
     },
     {
       "id": "win-finance",
