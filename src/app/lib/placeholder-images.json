@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -8,7 +9,7 @@
     },
     {
       "id": "hero-school",
-      "description": "Architecture scolaire moderne",
+      "description": "Image principale de présentation",
       "imageUrl": "https://picsum.photos/seed/kongo1/1200/800",
       "imageHint": "modern school"
     },
