@@ -34,7 +34,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-white/60 font-body leading-relaxed">
-              La solution de gestion scolaire numéro 1 en Afrique Centrale, 
+              La solution de gestion scolaire numéro 1 en République Démocratique du Congo, 
               conçue pour l'excellence scolaire.
             </p>
             <div className="flex items-center gap-4">
