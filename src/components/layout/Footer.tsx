@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -75,7 +74,12 @@ export function Footer() {
         </div>
 
         <div className="pt-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/40">
-          <p>© {currentYear} KongoSchool Pro. Tous droits réservés.</p>
+          <div className="flex flex-col gap-1">
+            <p>© {currentYear} KongoSchool Pro. Tous droits réservés.</p>
+            <p className="hover:text-white/70 transition-colors">
+              Conçu par <a href="https://itssdrc.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-white/20 hover:decoration-white/50">itssdrc.com</a>
+            </p>
+          </div>
           <div className="flex gap-8">
             <span>Fait avec passion à Kinshasa</span>
           </div>
