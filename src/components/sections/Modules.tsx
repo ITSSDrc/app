@@ -4,65 +4,59 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { 
-  Users, 
-  Calendar, 
   GraduationCap, 
-  MessageSquare, 
+  UserCheck, 
   Wallet, 
-  BookOpen,
-  ChevronRight
+  MessageSquare, 
+  ShieldAlert,
+  ChevronRight,
+  FileText,
+  PieChart,
+  Calendar
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const modules = [
   {
-    id: "students",
-    title: "Gestion des Élèves",
-    description: "Dossiers complets, suivi comportemental et gestion des absences en temps réel.",
-    icon: Users,
-    imageId: "student-management",
-    color: "bg-blue-50"
-  },
-  {
-    id: "scheduling",
-    title: "Emplois du Temps",
-    description: "Générateur automatique d'horaires intelligent pour éviter les conflits de salles et de profs.",
-    icon: Calendar,
-    imageId: "scheduling",
-    color: "bg-purple-50"
-  },
-  {
-    id: "grades",
-    title: "Notes & Bulletins",
-    description: "Calcul automatisé des moyennes et impression de bulletins personnalisables en un clic.",
+    id: "academic",
+    title: "Module Académique",
+    description: "Gestion complète des niveaux (Maternelle, Primaire, Secondaire), saisie des notes et génération automatique de bulletins PDF.",
+    features: ["Configuration des matières", "Calcul de moyennes", "Gestion des options (Bio-Chimie, etc.)"],
     icon: GraduationCap,
     imageId: "grades",
-    color: "bg-green-50"
+  },
+  {
+    id: "attendance",
+    title: "Module Présence",
+    description: "Pointage quotidien, suivi des retards et statistiques de présence par classe ou par période.",
+    features: ["Justification des absences", "Alertes parents", "Statistiques temps réel"],
+    icon: UserCheck,
+    imageId: "scheduling",
+  },
+  {
+    id: "finance",
+    title: "Module Financier",
+    description: "Suivi rigoureux des encaissements, gestion des dettes et édition instantanée des reçus et du journal de caisse.",
+    features: ["Mensualisation des frais", "Suivi des impayés", "Journal de caisse"],
+    icon: Wallet,
+    imageId: "communication",
   },
   {
     id: "communication",
     title: "Communication",
-    description: "Messagerie intégrée entre administration, enseignants, parents et élèves.",
+    description: "Messagerie interne, annonces publiques et notifications en temps réel pour une transparence totale.",
+    features: ["Annonces publiques", "Messagerie interne", "Notifications mobiles"],
     icon: MessageSquare,
     imageId: "communication",
-    color: "bg-orange-50"
   },
   {
-    id: "finance",
-    title: "Comptabilité",
-    description: "Gestion des frais de scolarité, facturation et suivi des paiements en ligne.",
-    icon: Wallet,
-    imageId: "communication",
-    color: "bg-gray-50"
-  },
-  {
-    id: "library",
-    title: "Bibliothèque",
-    description: "Catalogue numérique des ressources scolaires et gestion des emprunts simplifiée.",
-    icon: BookOpen,
-    imageId: "hero-school",
-    color: "bg-teal-50"
+    id: "discipline",
+    title: "Module Discipline",
+    description: "Enregistrement des incidents et suivi des sanctions avec communication automatique aux parents.",
+    features: ["Suivi comportemental", "Historique sanctions", "Rapports disciplinaires"],
+    icon: ShieldAlert,
+    imageId: "student-management",
   }
 ];
 
@@ -74,11 +68,11 @@ export function Modules() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center space-y-4 mb-16">
           <h2 className="text-4xl md:text-5xl font-headline font-bold text-primary">
-            Des Modules <span className="text-muted-foreground">Puissants</span>
+            Une Solution <span className="text-muted-foreground">360°</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto font-body text-lg">
-            Chaque aspect de votre école est couvert par un module dédié, 
-            conçu pour la performance et la simplicité.
+            KongoSchool Pro couvre chaque aspect de votre établissement avec des modules 
+            interconnectés et intelligents.
           </p>
         </div>
 
@@ -118,7 +112,7 @@ export function Modules() {
 
           <div className="lg:col-span-7 sticky top-32">
             <Card className="overflow-hidden border-none shadow-2xl rounded-3xl bg-secondary">
-              <div className="relative h-64 md:h-96">
+              <div className="relative h-64 md:h-80">
                 <Image 
                   src={PlaceHolderImages?.find(img => img.id === activeModule.imageId)?.imageUrl || "https://picsum.photos/seed/kongo2/600/400"}
                   alt={activeModule.title}
@@ -129,31 +123,20 @@ export function Modules() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-8 left-8 right-8 text-white">
-                   <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-bold mb-3 uppercase tracking-wider">
-                     Aperçu Interactif
-                   </div>
                    <h4 className="text-3xl font-headline font-bold">{activeModule.title}</h4>
                 </div>
               </div>
               <div className="p-10 bg-white">
-                <p className="text-xl text-muted-foreground leading-relaxed font-body italic mb-6">
-                  "{activeModule.description}"
+                <p className="text-lg text-muted-foreground leading-relaxed font-body mb-8">
+                  {activeModule.description}
                 </p>
-                <div className="grid grid-cols-2 gap-6">
-                   <div className="space-y-2">
-                     <p className="font-bold text-primary font-headline">Fonctionnalité clé</p>
-                     <ul className="text-sm text-muted-foreground space-y-1">
-                       <li className="flex items-center gap-2">✓ Automatisation totale</li>
-                       <li className="flex items-center gap-2">✓ Interface Intuitive</li>
-                     </ul>
-                   </div>
-                   <div className="space-y-2">
-                     <p className="font-bold text-primary font-headline">Impact</p>
-                     <ul className="text-sm text-muted-foreground space-y-1">
-                       <li className="flex items-center gap-2">✓ -40% temps de gestion</li>
-                       <li className="flex items-center gap-2">✓ Zéro erreur</li>
-                     </ul>
-                   </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {activeModule.features.map((feature, idx) => (
+                    <div key={idx} className="flex items-center gap-3 text-primary font-medium">
+                      <div className="h-2 w-2 bg-primary rounded-full"></div>
+                      <span>{feature}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </Card>

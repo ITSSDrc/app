@@ -3,7 +3,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Monitor, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -19,17 +19,17 @@ export function Hero() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
             </span>
-            Nouveau: Module Finance Multi-devises
+            Maternelle • Primaire • Secondaire
           </div>
           
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-headline font-bold leading-[1.1] text-primary">
-            L'Éducation, <br />
-            <span className="text-muted-foreground">Réinventée.</span>
+            Digitalisez Votre <br />
+            <span className="text-muted-foreground">Établissement.</span>
           </h1>
           
           <p className="text-xl text-muted-foreground max-w-lg leading-relaxed font-body">
-            KongoSchool Pro est la plateforme de gestion scolaire la plus avancée du marché. 
-            Gérez tout, de l'admission à la remise des diplômes, avec une fluidité inégalée.
+            KongoSchool Pro : La gestion scolaire réinventée pour l'excellence. 
+            Une vision 360° sur vos élèves, vos finances et votre pédagogie.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 pt-4">
@@ -42,12 +42,18 @@ export function Hero() {
           </div>
 
           <div className="flex flex-wrap gap-x-8 gap-y-4 pt-4">
-            {["Multi-écoles", "Gestion Cloud", "Paiements Sécurisés"].map((item) => (
-              <div key={item} className="flex items-center gap-2 text-primary font-medium">
-                <CheckCircle2 size={18} className="text-success" />
-                <span>{item}</span>
-              </div>
-            ))}
+            <div className="flex items-center gap-2 text-primary font-medium">
+              <Monitor size={18} className="text-muted-foreground" />
+              <span>Web & Desktop</span>
+            </div>
+            <div className="flex items-center gap-2 text-primary font-medium">
+              <Smartphone size={18} className="text-muted-foreground" />
+              <span>iOS & Android</span>
+            </div>
+            <div className="flex items-center gap-2 text-primary font-medium">
+              <CheckCircle2 size={18} className="text-success" />
+              <span>Bulletins PDF</span>
+            </div>
           </div>
         </div>
 
@@ -65,18 +71,6 @@ export function Hero() {
           
           <div className="absolute -top-6 -right-6 w-32 h-32 bg-primary/10 rounded-full blur-3xl -z-10"></div>
           <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-primary/5 rounded-full blur-3xl -z-10"></div>
-          
-          <div className="absolute -bottom-4 -right-4 md:right-10 glass-effect p-6 rounded-2xl shadow-xl z-20 border">
-            <div className="flex items-center gap-4">
-              <div className="bg-success/20 p-3 rounded-full text-success">
-                <CheckCircle2 size={24} />
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground font-medium">Taux de satisfaction</p>
-                <p className="text-xl font-bold font-headline text-primary">98.5%</p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
