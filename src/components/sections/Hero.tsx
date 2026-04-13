@@ -3,6 +3,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, CheckCircle2, Monitor, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -23,13 +24,13 @@ export function Hero() {
   const [stars, setStars] = useState<Star[]>([]);
 
   useEffect(() => {
-    const newStars = [...Array(12)].map((_, i) => ({
+    const newStars = [...Array(15)].map((_, i) => ({
       id: i,
-      top: `${Math.random() * 80}%`,
-      right: `-${Math.random() * 30}%`,
+      top: `${Math.random() * 90}%`,
+      right: `-${Math.random() * 40}%`,
       delay: `${Math.random() * 5}s`,
-      duration: `${2 + Math.random() * 4}s`,
-      width: `${150 + Math.random() * 250}px`
+      duration: `${1.5 + Math.random() * 3}s`,
+      width: `${200 + Math.random() * 400}px`
     }));
     setStars(newStars);
   }, []);
@@ -40,7 +41,7 @@ export function Hero() {
         {stars.map((star) => (
           <div
             key={star.id}
-            className="absolute bg-gradient-to-l from-primary/60 via-primary/20 to-transparent h-[2px] animate-shooting-star"
+            className="absolute bg-gradient-to-l from-primary/80 via-primary/30 to-transparent h-[3px] animate-shooting-star"
             style={{
               top: star.top,
               right: star.right,
@@ -72,9 +73,11 @@ export function Hero() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 pt-6 animate-fade-in justify-center lg:justify-start">
-            <Button size="lg" className="rounded-full px-10 h-16 md:h-20 text-lg md:text-xl group shadow-xl animate-pulse-glow">
-              {t.hero.ctaStart} <ArrowRight className="ml-2 group-hover:translate-x-2 transition-transform" />
-            </Button>
+            <Link href="/tout-savoir">
+              <Button size="lg" className="rounded-full px-10 h-16 md:h-20 text-lg md:text-xl group shadow-xl animate-pulse-glow w-full sm:w-auto">
+                {t.hero.ctaStart} <ArrowRight className="ml-2 group-hover:translate-x-2 transition-transform" />
+              </Button>
+            </Link>
             <Button size="lg" variant="outline" className="rounded-full px-10 h-16 md:h-20 text-lg md:text-xl hover:bg-secondary border-2">
               {t.hero.ctaDemo}
             </Button>

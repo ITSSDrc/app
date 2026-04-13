@@ -3,15 +3,18 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Monitor, Smartphone, Download, Layout, Layers, MousePointer2, ShieldCheck, Zap } from "lucide-react";
+import { Monitor, Smartphone, Download, Layout, Layers, MousePointer2, ShieldCheck, Mail, MessageCircle, Facebook } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useLanguage } from "@/context/language-context";
 
 export default function ToutSavoirPage() {
-  // Récupération des images avec les nouveaux IDs stables
+  const { t } = useLanguage();
+  
   const winImg1 = PlaceHolderImages.find(img => img.id === "win-dash");
   const winImg2 = PlaceHolderImages.find(img => img.id === "win-finance");
   const winImg3 = PlaceHolderImages.find(img => img.id === "win-reports");
@@ -20,7 +23,6 @@ export default function ToutSavoirPage() {
   const mobImg2 = PlaceHolderImages.find(img => img.id === "mob-grades");
   const mobImg3 = PlaceHolderImages.find(img => img.id === "mob-chat");
 
-  // Galerie pour le fond animé
   const galleryImages = PlaceHolderImages.filter(img => img.id.startsWith("win") || img.id.startsWith("mob"));
 
   const mobileScreens = [
@@ -34,7 +36,7 @@ export default function ToutSavoirPage() {
       <Navbar />
       
       {/* Hero Section Immersive */}
-      <section className="pt-40 pb-24 px-6 relative overflow-hidden flex items-center justify-center min-h-[70vh]">
+      <section className="pt-40 pb-24 px-6 relative overflow-hidden flex items-center justify-center min-h-[60vh]">
         <div className="absolute inset-0 -z-10 opacity-[0.08] pointer-events-none overflow-hidden flex items-center">
           <div className="flex gap-6 animate-scroll whitespace-nowrap py-10">
             {[...galleryImages, ...galleryImages].map((img, i) => (
@@ -60,10 +62,6 @@ export default function ToutSavoirPage() {
             L'Interface Scolaire <br className="hidden md:block" />
             <span className="text-muted-foreground">La Plus Avancée.</span>
           </h1>
-          <p className="text-lg md:text-2xl text-muted-foreground max-w-3xl mx-auto font-body animate-fade-in [animation-delay:400ms] leading-relaxed">
-            Parcourez notre galerie pour découvrir l'ergonomie pensée pour <br className="hidden md:block" /> 
-            chaque utilisateur, du gestionnaire au parent d'élève.
-          </p>
         </div>
       </section>
 
@@ -147,7 +145,49 @@ export default function ToutSavoirPage() {
         </div>
       </section>
 
-      {/* Benefits Cards */}
+      {/* Direct Contact / CTA Section */}
+      <section className="py-24 px-6 bg-primary text-white relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
+        <div className="max-w-4xl mx-auto text-center relative z-10 space-y-10">
+          <div className="space-y-4">
+            <h2 className="text-3xl md:text-6xl font-headline font-bold">{t.details.ctaTitle}</h2>
+            <p className="text-xl text-white/70 max-w-2xl mx-auto font-body">
+              {t.details.ctaDesc}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            <Link href="https://wa.me/243822312645" target="_blank" className="block group">
+              <Card className="p-8 bg-white/10 border-white/20 hover:bg-white hover:text-primary transition-all duration-500 rounded-[2rem] h-full flex flex-col items-center justify-center gap-4 group-hover:-translate-y-2">
+                <div className="bg-[#25D366] p-4 rounded-full text-white shadow-lg">
+                  <MessageCircle size={32} />
+                </div>
+                <span className="font-bold text-lg">{t.details.whatsapp}</span>
+              </Card>
+            </Link>
+
+            <Link href="mailto:innovatechsolutionservice@gmail.com" className="block group">
+              <Card className="p-8 bg-white/10 border-white/20 hover:bg-white hover:text-primary transition-all duration-500 rounded-[2rem] h-full flex flex-col items-center justify-center gap-4 group-hover:-translate-y-2">
+                <div className="bg-blue-500 p-4 rounded-full text-white shadow-lg">
+                  <Mail size={32} />
+                </div>
+                <span className="font-bold text-lg">{t.details.email}</span>
+              </Card>
+            </Link>
+
+            <Link href="#" className="block group">
+              <Card className="p-8 bg-white/10 border-white/20 hover:bg-white hover:text-primary transition-all duration-500 rounded-[2rem] h-full flex flex-col items-center justify-center gap-4 group-hover:-translate-y-2 opacity-80 hover:opacity-100">
+                <div className="bg-[#1877F2] p-4 rounded-full text-white shadow-lg">
+                  <Facebook size={32} />
+                </div>
+                <span className="font-bold text-lg">{t.details.facebook}</span>
+              </Card>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Benefits Summary */}
       <section className="py-24 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">

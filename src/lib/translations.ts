@@ -86,6 +86,13 @@ export type TranslationDict = {
       address: string;
     };
   };
+  details: {
+    ctaTitle: string;
+    ctaDesc: string;
+    whatsapp: string;
+    email: string;
+    facebook: string;
+  };
   legal: {
     privacy: { title: string; badge: string };
     terms: { title: string; badge: string };
@@ -225,6 +232,13 @@ export const translations: Record<'fr' | 'en', TranslationDict> = {
         address: "Siège Social",
       },
     },
+    details: {
+      ctaTitle: "Prêt à transformer votre école ?",
+      ctaDesc: "Contactez l'équipe ITSS DRC dès aujourd'hui pour une démo ou pour commencer votre installation.",
+      whatsapp: "Discuter sur WhatsApp",
+      email: "Envoyer un Email",
+      facebook: "Suivez-nous sur Facebook",
+    },
     legal: {
       privacy: { title: "Politique de Confidentialité", badge: "Protection des données" },
       terms: { title: "Conditions Générales d'Utilisation", badge: "Cadre légal" },
@@ -361,6 +375,13 @@ export const translations: Record<'fr' | 'en', TranslationDict> = {
         phone: "Phone",
         address: "Headquarters",
       },
+    },
+    details: {
+      ctaTitle: "Ready to transform your school?",
+      ctaDesc: "Contact the ITSS DRC team today for a demo or to begin your setup.",
+      whatsapp: "Chat on WhatsApp",
+      email: "Send an Email",
+      facebook: "Follow us on Facebook",
     },
     legal: {
       privacy: { title: "Privacy Policy", badge: "Data Protection" },
