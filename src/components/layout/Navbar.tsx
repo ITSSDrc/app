@@ -10,7 +10,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const navLinks = [
   { name: "Accueil", href: "/" },
-  { name: "Modules", href: "/#modules" },
+  { name: "Modules", href: "/modules" },
   { name: "Tout savoir", href: "/tout-savoir" },
   { name: "Bénéfices", href: "/#benefits" },
   { name: "Contact", href: "/contact" },

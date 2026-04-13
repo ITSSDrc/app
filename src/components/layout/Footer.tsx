@@ -47,7 +47,7 @@ export function Footer() {
           <div>
             <h4 className="font-headline font-bold text-lg mb-6 text-white">Logiciel</h4>
             <ul className="space-y-4 text-white/60">
-              <li><Link href="/#modules" className="hover:text-white transition-colors">Modules</Link></li>
+              <li><Link href="/modules" className="hover:text-white transition-colors">Modules</Link></li>
               <li><Link href="#" className="hover:text-white transition-colors">Tarification</Link></li>
               <li><Link href="#" className="hover:text-white transition-colors">Démonstration</Link></li>
             </ul>
