@@ -18,6 +18,7 @@ import {
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const { t, language, setLanguage } = useLanguage();
   const logo = PlaceHolderImages?.find(img => img.id === "logo");
 
@@ -30,6 +31,7 @@ export function Navbar() {
   ];
 
   useEffect(() => {
+    setMounted(true);
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
@@ -74,41 +76,45 @@ export function Navbar() {
           ))}
 
           {/* Language Switcher */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm" className="gap-2 rounded-full font-bold">
-                <Globe size={16} />
-                <span className="uppercase">{language}</span>
-                <ChevronDown size={14} />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="rounded-xl">
-              <DropdownMenuItem onClick={() => setLanguage("fr")} className="font-medium cursor-pointer">
-                Français
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setLanguage("en")} className="font-medium cursor-pointer">
-                English
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          {mounted && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm" className="gap-2 rounded-full font-bold">
+                  <Globe size={16} />
+                  <span className="uppercase">{language}</span>
+                  <ChevronDown size={14} />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="rounded-xl">
+                <DropdownMenuItem onClick={() => setLanguage("fr")} className="font-medium cursor-pointer">
+                  Français
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setLanguage("en")} className="font-medium cursor-pointer">
+                  English
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
 
           <Button className="rounded-full px-6 transition-transform hover:scale-105 active:scale-95">{t.nav.freeTrial}</Button>
         </div>
 
         {/* Mobile Toggle */}
         <div className="flex items-center gap-4 md:hidden">
-           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm" className="gap-2 rounded-full font-bold">
-                <Globe size={16} />
-                <span className="uppercase">{language}</span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="rounded-xl">
-              <DropdownMenuItem onClick={() => setLanguage("fr")}>Français</DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setLanguage("en")}>English</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+           {mounted && (
+             <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm" className="gap-2 rounded-full font-bold">
+                  <Globe size={16} />
+                  <span className="uppercase">{language}</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="rounded-xl">
+                <DropdownMenuItem onClick={() => setLanguage("fr")}>Français</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setLanguage("en")}>English</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+           )}
           <button 
             className="text-primary transition-transform active:scale-90"
             onClick={() => setIsOpen(!isOpen)}
