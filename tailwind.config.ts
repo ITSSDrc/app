@@ -95,6 +95,10 @@ export default {
           '0%': { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-50%)' },
         },
+        'scroll-reverse': {
+          '0%': { transform: 'translateX(-50%)' },
+          '100%': { transform: 'translateX(0)' },
+        },
         'shooting-star': {
           '0%': { transform: 'translateX(0) translateY(0) rotate(-45deg)', opacity: '0' },
           '10%': { opacity: '0.8' },
@@ -112,6 +116,7 @@ export default {
         'blink-text': 'blink-text 2s ease-in-out infinite',
         'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
         'scroll': 'scroll 40s linear infinite',
+        'scroll-reverse': 'scroll-reverse 40s linear infinite',
         'shooting-star': 'shooting-star 4s linear infinite',
       },
     },

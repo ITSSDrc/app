@@ -35,17 +35,32 @@ export default function ToutSavoirPage() {
     <main className="min-h-screen bg-background">
       <Navbar />
       
-      {/* Hero Section Immersive */}
-      <section className="pt-40 pb-24 px-6 relative overflow-hidden flex items-center justify-center min-h-[60vh]">
-        <div className="absolute inset-0 -z-10 opacity-[0.08] pointer-events-none overflow-hidden flex items-center">
-          <div className="flex gap-6 animate-scroll whitespace-nowrap py-10">
+      {/* Hero Section Immersive avec défilement interposé */}
+      <section className="pt-40 pb-32 px-6 relative overflow-hidden flex items-center justify-center min-h-[80vh]">
+        {/* Background Marquee Rows */}
+        <div className="absolute inset-0 -z-10 opacity-[0.12] pointer-events-none overflow-hidden flex flex-col justify-center gap-12">
+          {/* Row 1: Left to Right */}
+          <div className="flex gap-8 animate-scroll whitespace-nowrap">
             {[...galleryImages, ...galleryImages].map((img, i) => (
-              <div key={i} className="relative w-[350px] h-[220px] rounded-3xl overflow-hidden shrink-0 shadow-2xl">
+              <div key={i} className="relative w-[450px] h-[280px] rounded-[2.5rem] overflow-hidden shrink-0 shadow-2xl border-4 border-white/20 rotate-2">
                 <Image 
                   src={img.imageUrl} 
                   fill 
                   className="object-cover" 
-                  alt="Gallery" 
+                  alt="Gallery Row 1" 
+                />
+              </div>
+            ))}
+          </div>
+          {/* Row 2: Right to Left */}
+          <div className="flex gap-8 animate-scroll-reverse whitespace-nowrap">
+            {[...galleryImages, ...galleryImages].map((img, i) => (
+              <div key={i} className="relative w-[450px] h-[280px] rounded-[2.5rem] overflow-hidden shrink-0 shadow-2xl border-4 border-white/20 -rotate-2">
+                <Image 
+                  src={img.imageUrl} 
+                  fill 
+                  className="object-cover" 
+                  alt="Gallery Row 2" 
                 />
               </div>
             ))}
@@ -54,11 +69,11 @@ export default function ToutSavoirPage() {
 
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background -z-5"></div>
 
-        <div className="max-w-7xl mx-auto text-center space-y-8 relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-primary text-sm font-bold border border-primary/20 animate-fade-in shadow-sm backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto text-center space-y-10 relative z-10">
+          <div className="inline-flex items-center gap-2 px-6 py-2.5 bg-white/80 backdrop-blur-md rounded-full text-primary text-sm font-bold border border-primary/10 animate-fade-in shadow-xl">
             {t.details.badge}
           </div>
-          <h1 className="text-4xl md:text-8xl font-headline font-bold text-primary animate-fade-in [animation-delay:200ms] leading-tight tracking-tight">
+          <h1 className="text-5xl md:text-8xl lg:text-9xl font-headline font-bold text-primary animate-fade-in [animation-delay:200ms] leading-[0.9] tracking-tighter">
             {t.details.title} <br className="hidden md:block" />
             <span className="text-muted-foreground">{t.details.titleAlt}</span>
           </h1>
