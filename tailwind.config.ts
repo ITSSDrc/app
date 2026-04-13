@@ -86,6 +86,10 @@ export default {
         'blink-text': {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0.3' },
+        },
+        'scroll': {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
         }
       },
       animation: {
@@ -96,6 +100,7 @@ export default {
         'scale-in': 'scale-in 0.5s ease-out forwards',
         'float': 'float 4s ease-in-out infinite',
         'blink-text': 'blink-text 2s ease-in-out infinite',
+        'scroll': 'scroll 40s linear infinite',
       },
     },
   },

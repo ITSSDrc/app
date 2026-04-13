@@ -5,7 +5,7 @@ import React from "react";
 import Image from "next/image";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Monitor, Smartphone, Download, Layout, Layers, MousePointer2, ShieldCheck, ChevronRight, ChevronLeft } from "lucide-react";
+import { Monitor, Smartphone, Download, Layout, Layers, MousePointer2, ShieldCheck, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -19,6 +19,14 @@ export default function ToutSavoirPage() {
   const mobImg2 = PlaceHolderImages.find(img => img.id === "mobile-screenshot-2");
   const mobImg3 = PlaceHolderImages.find(img => img.id === "mobile-screenshot-3");
 
+  const galleryImages = [
+    PlaceHolderImages.find(img => img.id === "hero-school"),
+    PlaceHolderImages.find(img => img.id === "student-management"),
+    PlaceHolderImages.find(img => img.id === "scheduling"),
+    PlaceHolderImages.find(img => img.id === "grades"),
+    PlaceHolderImages.find(img => img.id === "communication"),
+  ].filter(Boolean);
+
   const mobileScreens = [
     { img: mobImg1, title: "Tableau de Bord", desc: "Vue d'ensemble en temps réel" },
     { img: mobImg2, title: "Saisie des Notes", desc: "Interface rapide pour enseignants" },
@@ -29,13 +37,34 @@ export default function ToutSavoirPage() {
     <main className="min-h-screen bg-background">
       <Navbar />
       
-      {/* Hero Section Immersive */}
-      <section className="pt-32 pb-16 px-6 hero-gradient relative overflow-hidden">
+      {/* Hero Section Immersive avec défilement de photos en background */}
+      <section className="pt-40 pb-24 px-6 relative overflow-hidden flex items-center justify-center min-h-[70vh]">
+        {/* Scrolling Background Layer */}
+        <div className="absolute inset-0 -z-10 opacity-[0.08] pointer-events-none overflow-hidden flex items-center">
+          <div className="flex gap-6 animate-scroll whitespace-nowrap py-10">
+            {[...galleryImages, ...galleryImages, ...galleryImages].map((img, i) => (
+              <div key={i} className="relative w-[350px] h-[220px] rounded-3xl overflow-hidden shrink-0 shadow-2xl">
+                {img && (
+                  <Image 
+                    src={img.imageUrl} 
+                    fill 
+                    className="object-cover" 
+                    alt="Gallery" 
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Gradient overlays for better text contrast */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background -z-5"></div>
+
         <div className="max-w-7xl mx-auto text-center space-y-8 relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-primary text-sm font-bold border border-primary/20 animate-fade-in shadow-sm">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-primary text-sm font-bold border border-primary/20 animate-fade-in shadow-sm backdrop-blur-sm">
             Immersion Visuelle
           </div>
-          <h1 className="text-4xl md:text-7xl font-headline font-bold text-primary animate-fade-in [animation-delay:200ms] leading-tight tracking-tight">
+          <h1 className="text-4xl md:text-8xl font-headline font-bold text-primary animate-fade-in [animation-delay:200ms] leading-tight tracking-tight">
             L'Interface Scolaire <br className="hidden md:block" />
             <span className="text-muted-foreground">La Plus Avancée.</span>
           </h1>
@@ -113,7 +142,7 @@ export default function ToutSavoirPage() {
         </div>
       </section>
 
-      {/* Mobile Experience Section - PRO GALLERIE VERSION */}
+      {/* Mobile Experience Section */}
       <section className="py-24 px-6 bg-secondary/30 relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <div className="text-center space-y-4 mb-20 animate-fade-in">
@@ -129,7 +158,6 @@ export default function ToutSavoirPage() {
             </p>
           </div>
 
-          {/* Mobile Gallery with Horizontal Scroll on Mobile, Grid on Desktop */}
           <div className="flex overflow-x-auto md:grid md:grid-cols-3 gap-8 md:gap-12 pb-12 px-4 md:px-0 snap-x snap-mandatory no-scrollbar scroll-smooth">
             {mobileScreens.map((item, i) => (
               <div 
