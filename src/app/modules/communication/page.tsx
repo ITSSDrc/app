@@ -1,10 +1,9 @@
-
 "use client";
 
 import React from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { MessageSquare, Bell, Megaphone, Smartphone, UserGroup } from "lucide-react";
+import { MessageSquare, Bell, Megaphone, Smartphone, UserGroup, Shield } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -14,13 +13,13 @@ export default function CommunicationPage() {
       <Navbar />
       <div className="pt-32 pb-20 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row gap-4 items-center mb-12 animate-fade-in">
-            <div className="p-4 bg-primary rounded-2xl text-white">
-              <MessageSquare size={40} />
+          <div className="flex flex-col md:flex-row gap-6 items-center mb-12 animate-fade-in">
+            <div className="p-5 bg-primary rounded-3xl text-white shadow-xl shadow-primary/20">
+              <MessageSquare size={48} />
             </div>
-            <div>
-              <h1 className="text-4xl font-headline font-bold text-primary">Module Communication</h1>
-              <p className="text-muted-foreground text-lg">Renforcez le lien entre l'école et les parents.</p>
+            <div className="text-center md:text-left">
+              <h1 className="text-4xl md:text-5xl font-headline font-bold text-primary">Module Communication</h1>
+              <p className="text-muted-foreground text-lg max-w-2xl">Renforcez le lien école-parents pour un accompagnement scolaire réussi.</p>
             </div>
           </div>
 
@@ -28,41 +27,48 @@ export default function CommunicationPage() {
             {[
               {
                 title: "Annonces Publiques",
-                desc: "Diffusez des communiqués officiels visibles par toute la communauté scolaire.",
+                desc: "Diffusez des communiqués officiels, menus de cantine ou événements à toute l'école en un clic.",
                 icon: Megaphone
               },
               {
                 title: "Messagerie Interne",
-                desc: "Échanges sécurisés entre la direction, les enseignants et les parents.",
+                desc: "Échanges sécurisés et structurés entre la direction, les enseignants et les parents d'élèves.",
                 icon: MessageSquare
               },
               {
-                title: "Notifications Temps Réel",
-                desc: "Alertes push instantanées pour les événements urgents ou les résultats.",
+                title: "Alertes Temps Réel",
+                desc: "Notifications push et SMS pour les urgences, rappels de réunions ou résultats importants.",
                 icon: Bell
               },
               {
-                title: "Portail Parents",
-                desc: "Espace dédié pour que les parents suivent l'évolution de leurs enfants.",
+                title: "Espace Parents Dédié",
+                desc: "Un portail complet où chaque parent suit l'évolution, les notes et les paiements de son enfant.",
                 icon: UserGroup
               },
               {
-                title: "Multi-Plateforme",
-                desc: "Disponible sur Web, Desktop, iOS et Android pour rester connecté partout.",
+                title: "Application Mobile",
+                desc: "Restez connecté partout avec nos applications natives fluides sur iOS et Android.",
                 icon: Smartphone
+              },
+              {
+                title: "Sécurité & Confidentialité",
+                desc: "Accès contrôlé par rôles pour garantir que seules les personnes autorisées voient les données.",
+                icon: Shield
               }
             ].map((item, i) => (
-              <Card key={i} className="p-8 hover:shadow-xl transition-all duration-300 border-border/50 animate-scale-in" style={{ animationDelay: `${i * 100}ms` }}>
-                <item.icon className="text-primary mb-4" size={32} />
+              <Card key={i} className="p-8 hover:shadow-xl transition-all duration-300 border-border/50 group animate-scale-in" style={{ animationDelay: `${i * 100}ms` }}>
+                <div className="bg-secondary p-4 rounded-2xl w-fit mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+                  <item.icon size={32} />
+                </div>
                 <h3 className="text-xl font-bold text-primary mb-3 font-headline">{item.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
+                <p className="text-muted-foreground leading-relaxed font-body">{item.desc}</p>
               </Card>
             ))}
           </div>
 
-          <div className="bg-primary text-white rounded-[3rem] p-12 text-center animate-fade-in">
-            <h2 className="text-3xl font-headline font-bold mb-6">Une école connectée et transparente</h2>
-            <Button size="lg" variant="secondary" className="rounded-full px-10 h-14 text-lg">Découvrir le portail</Button>
+          <div className="bg-secondary/50 rounded-[3rem] p-12 text-center animate-fade-in border border-border/50">
+            <h2 className="text-3xl font-headline font-bold text-primary mb-6">Une école connectée pour des parents rassurés</h2>
+            <Button size="lg" className="rounded-full px-12 h-16 text-lg font-bold shadow-lg hover:scale-105 transition-all">Découvrir le portail parents</Button>
           </div>
         </div>
       </div>
