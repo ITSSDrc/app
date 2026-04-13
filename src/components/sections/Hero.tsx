@@ -13,6 +13,7 @@ interface Star {
   right: string;
   delay: string;
   duration: string;
+  width: string;
 }
 
 export function Hero() {
@@ -20,28 +21,30 @@ export function Hero() {
   const [stars, setStars] = useState<Star[]>([]);
 
   useEffect(() => {
-    // Génération des étoiles côté client pour éviter les erreurs d'hydratation
-    const newStars = [...Array(6)].map((_, i) => ({
+    // Génération d'étoiles plus nombreuses et variées côté client
+    const newStars = [...Array(12)].map((_, i) => ({
       id: i,
-      top: `${Math.random() * 60}%`,
-      right: `-${Math.random() * 20}%`,
-      delay: `${i * 1.5}s`,
-      duration: `${3 + Math.random() * 3}s`
+      top: `${Math.random() * 80}%`,
+      right: `-${Math.random() * 30}%`,
+      delay: `${Math.random() * 5}s`,
+      duration: `${2 + Math.random() * 4}s`,
+      width: `${150 + Math.random() * 250}px`
     }));
     setStars(newStars);
   }, []);
 
   return (
     <section className="relative pt-24 md:pt-40 pb-12 md:pb-24 overflow-hidden hero-gradient">
-      {/* Animation d'étoiles filantes */}
+      {/* Animation d'étoiles filantes intensifiée */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
         {stars.map((star) => (
           <div
             key={star.id}
-            className="absolute bg-gradient-to-l from-primary/30 to-transparent h-[1px] w-32 animate-shooting-star"
+            className="absolute bg-gradient-to-l from-primary/60 via-primary/20 to-transparent h-[2px] animate-shooting-star"
             style={{
               top: star.top,
               right: star.right,
+              width: star.width,
               animationDelay: star.delay,
               animationDuration: star.duration
             }}
@@ -50,8 +53,8 @@ export function Hero() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center">
-        <div className="space-y-6 md:space-y-10 animate-fade-in-right text-center lg:text-left">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary rounded-full text-primary text-xs md:text-sm font-semibold border border-border animate-fade-in [animation-delay:200ms] shadow-sm">
+        <div className="space-y-6 md:space-y-10 animate-fade-in-right text-center lg:text-left relative z-10">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur-sm rounded-full text-primary text-xs md:text-sm font-semibold border border-primary/10 animate-fade-in [animation-delay:200ms] shadow-sm">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>

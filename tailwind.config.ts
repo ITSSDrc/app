@@ -93,9 +93,9 @@ export default {
         },
         'shooting-star': {
           '0%': { transform: 'translateX(0) translateY(0) rotate(-45deg)', opacity: '0' },
-          '10%': { opacity: '1' },
-          '70%': { opacity: '1' },
-          '100%': { transform: 'translateX(-1000px) translateY(1000px) rotate(-45deg)', opacity: '0' },
+          '10%': { opacity: '0.8' },
+          '80%': { opacity: '0.8' },
+          '100%': { transform: 'translateX(-1200px) translateY(1200px) rotate(-45deg)', opacity: '0' },
         }
       },
       animation: {
@@ -107,7 +107,7 @@ export default {
         'float': 'float 4s ease-in-out infinite',
         'blink-text': 'blink-text 2s ease-in-out infinite',
         'scroll': 'scroll 40s linear infinite',
-        'shooting-star': 'shooting-star 3s linear infinite',
+        'shooting-star': 'shooting-star 4s linear infinite',
       },
     },
   },
