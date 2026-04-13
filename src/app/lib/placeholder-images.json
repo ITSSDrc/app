@@ -9,7 +9,7 @@
     },
     {
       "id": "hero-school",
-      "description": "Image principale de présentation personnalisée",
+      "description": "Image principale de présentation",
       "imageUrl": "/image1.jpg",
       "imageHint": "school building"
     },

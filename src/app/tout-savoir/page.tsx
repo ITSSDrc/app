@@ -11,6 +11,7 @@ import { Card } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function ToutSavoirPage() {
+  // Récupération des images depuis le fichier central
   const winImg1 = PlaceHolderImages.find(img => img.id === "windows-screenshot");
   const winImg2 = PlaceHolderImages.find(img => img.id === "windows-screenshot-2");
   const winImg3 = PlaceHolderImages.find(img => img.id === "windows-screenshot-3");
@@ -19,6 +20,7 @@ export default function ToutSavoirPage() {
   const mobImg2 = PlaceHolderImages.find(img => img.id === "mobile-screenshot-2");
   const mobImg3 = PlaceHolderImages.find(img => img.id === "mobile-screenshot-3");
 
+  // Liste d'images pour le fond animé (background scroll)
   const galleryImages = [
     PlaceHolderImages.find(img => img.id === "hero-school"),
     PlaceHolderImages.find(img => img.id === "student-management"),
@@ -39,7 +41,7 @@ export default function ToutSavoirPage() {
       
       {/* Hero Section Immersive avec défilement de photos en background */}
       <section className="pt-40 pb-24 px-6 relative overflow-hidden flex items-center justify-center min-h-[70vh]">
-        {/* Scrolling Background Layer */}
+        {/* Scrolling Background Layer - Animation de défilement horizontal */}
         <div className="absolute inset-0 -z-10 opacity-[0.08] pointer-events-none overflow-hidden flex items-center">
           <div className="flex gap-6 animate-scroll whitespace-nowrap py-10">
             {[...galleryImages, ...galleryImages, ...galleryImages].map((img, i) => (
@@ -158,6 +160,7 @@ export default function ToutSavoirPage() {
             </p>
           </div>
 
+          {/* Mobile Gallery with Snap Scroll */}
           <div className="flex overflow-x-auto md:grid md:grid-cols-3 gap-8 md:gap-12 pb-12 px-4 md:px-0 snap-x snap-mandatory no-scrollbar scroll-smooth">
             {mobileScreens.map((item, i) => (
               <div 
