@@ -82,6 +82,10 @@ export default {
         'float': {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-10px)' },
+        },
+        'blink-text': {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.3' },
         }
       },
       animation: {
@@ -91,6 +95,7 @@ export default {
         'fade-in-right': 'fade-in-right 0.7s ease-out forwards',
         'scale-in': 'scale-in 0.5s ease-out forwards',
         'float': 'float 4s ease-in-out infinite',
+        'blink-text': 'blink-text 2s ease-in-out infinite',
       },
     },
   },

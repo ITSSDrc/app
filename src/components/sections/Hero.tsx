@@ -60,7 +60,7 @@ export function Hero() {
         <div className="relative animate-scale-in [animation-delay:400ms]">
           <div className="relative z-10 rounded-[2rem] overflow-hidden shadow-2xl border-8 border-white animate-float">
             <Image 
-              src={heroImage?.imageUrl || "https://picsum.photos/seed/kongo1/1200/800"} 
+              src={heroImage?.imageUrl || "/image1.jpg"} 
               alt={heroImage?.description || "KongoSchool Pro"}
               width={1200}
               height={800}
@@ -68,6 +68,12 @@ export function Hero() {
               className="object-cover transition-transform duration-700 hover:scale-110"
               priority
             />
+            {/* Blinking Mention */}
+            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap">
+              <div className="bg-primary/90 backdrop-blur-md text-white px-8 py-3 rounded-full text-base md:text-lg font-bold shadow-2xl border border-white/20 animate-blink-text">
+                Souriez, vous avez KongoSchool Pro
+              </div>
+            </div>
           </div>
           
           <div className="absolute -top-6 -right-6 w-32 h-32 bg-primary/10 rounded-full blur-3xl -z-10 animate-pulse"></div>
