@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -83,15 +84,16 @@ export function Modules() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 grid grid-cols-1 gap-4 animate-fade-in-right">
             {modules.map((mod, index) => (
-              <div 
+              <Link 
                 key={mod.id}
-                onClick={() => setActiveModule(mod)}
-                style={{ animationDelay: `${index * 100}ms` }}
-                className={`group cursor-pointer p-6 rounded-2xl transition-all duration-300 border animate-fade-in ${
+                href={mod.href}
+                onMouseEnter={() => setActiveModule(mod)}
+                className={`group block p-6 rounded-2xl transition-all duration-300 border animate-fade-in ${
                   activeModule.id === mod.id 
                     ? "bg-primary text-white border-primary shadow-lg scale-[1.05]" 
                     : "bg-secondary/50 text-foreground border-transparent hover:border-border hover:bg-white hover:scale-[1.02]"
                 }`}
+                style={{ animationDelay: `${index * 100}ms` }}
               >
                 <div className="flex items-center gap-5">
                   <div className={`p-3 rounded-xl transition-colors duration-300 ${
@@ -111,7 +113,7 @@ export function Modules() {
                     activeModule.id === mod.id ? "translate-x-1 opacity-100" : "opacity-0 group-hover:opacity-100 group-hover:translate-x-1"
                   }`} />
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
 

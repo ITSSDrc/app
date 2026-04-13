@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -8,10 +9,10 @@ import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const navLinks = [
-  { name: "Accueil", href: "#" },
-  { name: "Modules", href: "#modules" },
-  { name: "Bénéfices", href: "#benefits" },
-  { name: "Contact", href: "#contact" },
+  { name: "Accueil", href: "/" },
+  { name: "Modules", href: "/#modules" },
+  { name: "Bénéfices", href: "/#benefits" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 export function Navbar() {
