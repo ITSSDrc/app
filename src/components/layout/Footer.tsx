@@ -80,9 +80,6 @@ export function Footer() {
               Conçu par <a href="https://itssdrc.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-white/20 hover:decoration-white/50">itssdrc.com</a>
             </p>
           </div>
-          <div className="flex gap-8">
-            <span>Fait avec passion à Kinshasa</span>
-          </div>
         </div>
       </div>
     </footer>
