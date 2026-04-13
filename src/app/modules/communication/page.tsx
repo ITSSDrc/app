@@ -3,7 +3,7 @@
 import React from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { MessageSquare, Bell, Megaphone, Smartphone, UserGroup, Shield } from "lucide-react";
+import { MessageSquare, Bell, Megaphone, Smartphone, Users, Shield } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -43,7 +43,7 @@ export default function CommunicationPage() {
               {
                 title: "Espace Parents Dédié",
                 desc: "Un portail complet où chaque parent suit l'évolution, les notes et les paiements de son enfant.",
-                icon: UserGroup
+                icon: Users
               },
               {
                 title: "Application Mobile",
