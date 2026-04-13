@@ -39,21 +39,39 @@
     },
     {
       "id": "windows-screenshot",
-      "description": "Capture d'écran de la version Windows Desktop",
+      "description": "Capture d'écran de la version Windows Desktop - Vue Principale",
       "imageUrl": "https://picsum.photos/seed/desktop1/1200/800",
       "imageHint": "software interface"
+    },
+    {
+      "id": "windows-screenshot-2",
+      "description": "Capture d'écran Windows - Gestion Financière",
+      "imageUrl": "https://picsum.photos/seed/desktop2/1200/800",
+      "imageHint": "finance dashboard"
+    },
+    {
+      "id": "windows-screenshot-3",
+      "description": "Capture d'écran Windows - Bulletins PDF",
+      "imageUrl": "https://picsum.photos/seed/desktop3/1200/800",
+      "imageHint": "report generator"
     },
     {
       "id": "mobile-screenshot-1",
       "description": "Capture d'écran Mobile - Vue Tableau de bord",
       "imageUrl": "https://picsum.photos/seed/mobile1/400/800",
-      "imageHint": "mobile app"
+      "imageHint": "mobile dashboard"
     },
     {
       "id": "mobile-screenshot-2",
       "description": "Capture d'écran Mobile - Vue Notes",
       "imageUrl": "https://picsum.photos/seed/mobile2/400/800",
-      "imageHint": "mobile ui"
+      "imageHint": "mobile grades"
+    },
+    {
+      "id": "mobile-screenshot-3",
+      "description": "Capture d'écran Mobile - Messagerie",
+      "imageUrl": "https://picsum.photos/seed/mobile3/400/800",
+      "imageHint": "mobile chat"
     }
   ]
 }
