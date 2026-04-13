@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 const navLinks = [
   { name: "Accueil", href: "#" },
   { name: "Modules", href: "#modules" },
-  { name: "IA Explorer", href: "#ia-explorer" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -34,7 +33,7 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
           <div className="bg-primary p-2 rounded-xl text-white group-hover:scale-110 transition-transform">
-            <GraduationCap size={24} />
+            < GraduationCap size={24} />
           </div>
           <span className="font-headline text-xl font-bold tracking-tight text-primary">
             KongoSchool <span className="text-muted-foreground">Pro</span>

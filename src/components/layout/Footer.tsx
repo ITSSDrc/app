@@ -3,7 +3,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { GraduationCap, Github, Twitter, Linkedin, Facebook } from "lucide-react";
+import { GraduationCap, Facebook, Twitter, Linkedin } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -36,7 +36,6 @@ export function Footer() {
             <h4 className="font-headline font-bold text-lg mb-6 text-white">Logiciel</h4>
             <ul className="space-y-4 text-white/60">
               <li><Link href="#modules" className="hover:text-white transition-colors">Modules</Link></li>
-              <li><Link href="#ia-explorer" className="hover:text-white transition-colors">IA Explorer</Link></li>
               <li><Link href="#" className="hover:text-white transition-colors">Tarification</Link></li>
               <li><Link href="#" className="hover:text-white transition-colors">Démonstration</Link></li>
             </ul>

@@ -19,7 +19,7 @@ export function Hero() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
             </span>
-            Nouveau: Module Finance avec IA
+            Nouveau: Module Finance Multi-devises
           </div>
           
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-headline font-bold leading-[1.1] text-primary">
@@ -42,7 +42,7 @@ export function Hero() {
           </div>
 
           <div className="flex flex-wrap gap-x-8 gap-y-4 pt-4">
-            {["Multi-écoles", "IA Intégrée", "Paiements Sécurisés"].map((item) => (
+            {["Multi-écoles", "Gestion Cloud", "Paiements Sécurisés"].map((item) => (
               <div key={item} className="flex items-center gap-2 text-primary font-medium">
                 <CheckCircle2 size={18} className="text-success" />
                 <span>{item}</span>
