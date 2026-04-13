@@ -36,6 +36,24 @@
       "description": "Application mobile de communication",
       "imageUrl": "https://picsum.photos/seed/kongo5/600/400",
       "imageHint": "messaging app"
+    },
+    {
+      "id": "windows-screenshot",
+      "description": "Capture d'écran de la version Windows Desktop",
+      "imageUrl": "https://picsum.photos/seed/desktop1/1200/800",
+      "imageHint": "software interface"
+    },
+    {
+      "id": "mobile-screenshot-1",
+      "description": "Capture d'écran Mobile - Vue Tableau de bord",
+      "imageUrl": "https://picsum.photos/seed/mobile1/400/800",
+      "imageHint": "mobile app"
+    },
+    {
+      "id": "mobile-screenshot-2",
+      "description": "Capture d'écran Mobile - Vue Notes",
+      "imageUrl": "https://picsum.photos/seed/mobile2/400/800",
+      "imageHint": "mobile ui"
     }
   ]
 }
