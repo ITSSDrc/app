@@ -70,46 +70,53 @@ export function Modules() {
 
   return (
     <section id="modules" className="section-padding bg-white overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center space-y-4 mb-16 animate-fade-in">
-          <h2 className="text-4xl md:text-5xl font-headline font-bold text-primary">
+      <div className="max-w-7xl mx-auto px-4 md:px-6">
+        <div className="text-center space-y-4 mb-10 md:mb-16 animate-fade-in">
+          <h2 className="text-3xl md:text-5xl font-headline font-bold text-primary">
             Une Solution <span className="text-muted-foreground">360°</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto font-body text-lg">
+          <p className="text-muted-foreground max-w-2xl mx-auto font-body text-base md:text-lg">
             KongoSchool Pro couvre chaque aspect de votre établissement avec des modules 
             interconnectés et intelligents.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5 grid grid-cols-1 gap-4 animate-fade-in-right">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
+          <div className="lg:col-span-5 flex flex-col gap-3 md:gap-4 animate-fade-in-right">
             {modules.map((mod, index) => (
               <Link 
                 key={mod.id}
                 href={mod.href}
                 onMouseEnter={() => setActiveModule(mod)}
-                className={`group block p-6 rounded-2xl transition-all duration-300 border animate-fade-in ${
+                onClick={(e) => {
+                  // Sur mobile, on veut que le clic mette d'abord à jour l'aperçu si ce n'est pas déjà le module actif
+                  if (activeModule.id !== mod.id && window.innerWidth < 1024) {
+                    e.preventDefault();
+                    setActiveModule(mod);
+                  }
+                }}
+                className={`group block p-4 md:p-6 rounded-2xl transition-all duration-300 border animate-fade-in ${
                   activeModule.id === mod.id 
-                    ? "bg-primary text-white border-primary shadow-lg scale-[1.05]" 
+                    ? "bg-primary text-white border-primary shadow-lg lg:scale-[1.05]" 
                     : "bg-secondary/50 text-foreground border-transparent hover:border-border hover:bg-white hover:scale-[1.02]"
                 }`}
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <div className="flex items-center gap-5">
-                  <div className={`p-3 rounded-xl transition-colors duration-300 ${
+                <div className="flex items-center gap-4 md:gap-5">
+                  <div className={`p-2.5 md:p-3 rounded-xl transition-colors duration-300 ${
                     activeModule.id === mod.id ? "bg-white/20 text-white" : "bg-white text-primary shadow-sm"
                   }`}>
-                    <mod.icon size={24} className={activeModule.id === mod.id ? "animate-pulse" : ""} />
+                    <mod.icon size={20} className={`md:w-6 md:h-6 ${activeModule.id === mod.id ? "animate-pulse" : ""}`} />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-headline font-bold text-lg">{mod.title}</h3>
-                    <p className={`text-sm mt-1 line-clamp-1 transition-opacity duration-300 ${
+                    <h3 className="font-headline font-bold text-base md:text-lg">{mod.title}</h3>
+                    <p className={`text-xs md:text-sm mt-0.5 line-clamp-1 transition-opacity duration-300 ${
                       activeModule.id === mod.id ? "text-white/80" : "text-muted-foreground"
                     }`}>
                       {mod.description}
                     </p>
                   </div>
-                  <ChevronRight size={20} className={`transition-all duration-300 ${
+                  <ChevronRight size={18} className={`transition-all duration-300 hidden sm:block ${
                     activeModule.id === mod.id ? "translate-x-1 opacity-100" : "opacity-0 group-hover:opacity-100 group-hover:translate-x-1"
                   }`} />
                 </div>
@@ -117,9 +124,9 @@ export function Modules() {
             ))}
           </div>
 
-          <div className="lg:col-span-7 sticky top-32 animate-scale-in">
-            <Card className="overflow-hidden border-none shadow-2xl rounded-3xl bg-secondary group">
-              <div className="relative h-64 md:h-80 overflow-hidden">
+          <div className="lg:col-span-7 sticky top-24 md:top-32 animate-scale-in">
+            <Card className="overflow-hidden border-none shadow-xl md:shadow-2xl rounded-[1.5rem] md:rounded-[2rem] bg-secondary group">
+              <div className="relative h-48 md:h-80 overflow-hidden">
                 <Image 
                   src={PlaceHolderImages?.find(img => img.id === activeModule.imageId)?.imageUrl || "https://picsum.photos/seed/kongo2/600/400"}
                   alt={activeModule.title}
@@ -129,18 +136,18 @@ export function Modules() {
                   data-ai-hint="software dashboard"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
-                <div className="absolute bottom-8 left-8 right-8 text-white transition-transform duration-500 transform group-hover:-translate-y-2">
-                   <h4 className="text-3xl font-headline font-bold">{activeModule.title}</h4>
+                <div className="absolute bottom-4 md:bottom-8 left-4 md:left-8 right-4 md:right-8 text-white transition-transform duration-500 transform group-hover:-translate-y-2">
+                   <h4 className="text-xl md:text-3xl font-headline font-bold">{activeModule.title}</h4>
                 </div>
               </div>
-              <div className="p-10 bg-white">
-                <p className="text-lg text-muted-foreground leading-relaxed font-body mb-8">
+              <div className="p-6 md:p-10 bg-white">
+                <p className="text-sm md:text-lg text-muted-foreground leading-relaxed font-body mb-6 md:mb-8">
                   {activeModule.description}
                 </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 mb-6 md:mb-8">
                   {activeModule.features.map((feature, idx) => (
-                    <div key={idx} className="flex items-center gap-3 text-primary font-medium group/feat">
-                      <div className="h-2 w-2 bg-primary rounded-full group-hover/feat:scale-150 transition-transform duration-300"></div>
+                    <div key={idx} className="flex items-center gap-3 text-primary font-medium group/feat text-xs md:text-base">
+                      <div className="h-1.5 w-1.5 md:h-2 md:w-2 bg-primary rounded-full group-hover/feat:scale-150 transition-transform duration-300"></div>
                       <span className="group-hover/feat:translate-x-1 transition-transform duration-300">{feature}</span>
                     </div>
                   ))}
