@@ -72,7 +72,7 @@ export function Hero() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 pt-6 animate-fade-in justify-center lg:justify-start">
-            <Button size="lg" className="rounded-full px-10 h-16 md:h-20 text-lg md:text-xl group shadow-xl">
+            <Button size="lg" className="rounded-full px-10 h-16 md:h-20 text-lg md:text-xl group shadow-xl animate-pulse-glow">
               {t.hero.ctaStart} <ArrowRight className="ml-2 group-hover:translate-x-2 transition-transform" />
             </Button>
             <Button size="lg" variant="outline" className="rounded-full px-10 h-16 md:h-20 text-lg md:text-xl hover:bg-secondary border-2">

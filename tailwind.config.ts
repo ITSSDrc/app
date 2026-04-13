@@ -87,6 +87,10 @@ export default {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0.3' },
         },
+        'pulse-glow': {
+          '0%, 100%': { transform: 'scale(1)', opacity: '1', boxShadow: '0 0 0 0 rgba(69, 90, 100, 0.4)' },
+          '50%': { transform: 'scale(1.05)', opacity: '0.9', boxShadow: '0 0 20px 5px rgba(69, 90, 100, 0.2)' },
+        },
         'scroll': {
           '0%': { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-50%)' },
@@ -106,6 +110,7 @@ export default {
         'scale-in': 'scale-in 0.5s ease-out forwards',
         'float': 'float 4s ease-in-out infinite',
         'blink-text': 'blink-text 2s ease-in-out infinite',
+        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
         'scroll': 'scroll 40s linear infinite',
         'shooting-star': 'shooting-star 4s linear infinite',
       },
