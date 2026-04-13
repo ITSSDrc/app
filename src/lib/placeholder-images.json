@@ -8,9 +8,9 @@
     },
     {
       "id": "hero-school",
-      "description": "Modern school building architecture",
-      "imageUrl": "https://picsum.photos/seed/kongo1/1200/800",
-      "imageHint": "modern school"
+      "description": "Image principale de présentation personnalisée",
+      "imageUrl": "/image1.jpg",
+      "imageHint": "school building"
     },
     {
       "id": "student-management",
