@@ -7,10 +7,11 @@ export const metadata: Metadata = {
   description: 'Simplifiez la gestion de votre établissement avec KongoSchool Pro. Modules intelligents et design élégant.',
   icons: {
     icon: [
-      { url: '/logo (2).png', href: '/logo (2).png' },
+      { url: '/logo (2).png', href: '/logo (2).png', type: 'image/png' },
     ],
+    shortcut: ['/logo (2).png'],
     apple: [
-      { url: '/logo (2).png', href: '/logo (2).png' },
+      { url: '/logo (2).png', sizes: '180x180', type: 'image/png' },
     ],
   },
 };
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.Node;
 }>) {
   return (
     <html lang="fr" className="scroll-smooth">
@@ -26,6 +27,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+        {/* Force l'icône via un tag link classique pour plus de compatibilité */}
+        <link rel="icon" href="/logo (2).png" type="image/png" />
       </head>
       <body className="font-body antialiased bg-background text-foreground selection:bg-primary selection:text-white">
         {children}
