@@ -1,6 +1,7 @@
 
 import type {Metadata} from 'next';
 import './globals.css';
+import { LanguageProvider } from '@/context/language-context';
 
 export const metadata: Metadata = {
   title: 'KongoSchool Pro - Logiciel de Gestion Scolaire Ultra-Moderne',
@@ -27,11 +28,12 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-        {/* Force l'icône via un tag link classique pour plus de compatibilité */}
         <link rel="icon" href="/logo (2).png" type="image/png" />
       </head>
       <body className="font-body antialiased bg-background text-foreground selection:bg-primary selection:text-white">
-        {children}
+        <LanguageProvider>
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

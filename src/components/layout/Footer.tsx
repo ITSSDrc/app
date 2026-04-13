@@ -6,9 +6,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { Facebook, Twitter, Linkedin } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useLanguage } from "@/context/language-context";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const { t } = useLanguage();
   const logo = PlaceHolderImages?.find(img => img.id === "logo");
 
   return (
@@ -18,24 +20,21 @@ export function Footer() {
           <div className="space-y-6">
             <Link href="/" className="flex items-center gap-3 group">
               <div className="relative w-12 h-12 bg-white rounded-xl overflow-hidden p-1">
-                <div className="relative w-full h-full rounded-lg overflow-hidden">
-                  {logo?.imageUrl && (
-                    <Image 
-                      src={logo.imageUrl} 
-                      alt="Logo" 
-                      fill
-                      className="object-cover"
-                    />
-                  )}
-                </div>
+                {logo?.imageUrl && (
+                  <Image 
+                    src={logo.imageUrl} 
+                    alt="Logo" 
+                    fill
+                    className="object-cover p-1"
+                  />
+                )}
               </div>
               <span className="font-headline text-xl font-bold tracking-tight text-white">
                 KongoSchool <span className="text-white/60">Pro</span>
               </span>
             </Link>
             <p className="text-white/60 font-body leading-relaxed">
-              La solution de gestion scolaire numéro 1 en République Démocratique du Congo, 
-              conçue pour l'excellence scolaire.
+              {t.footer.desc}
             </p>
             <div className="flex items-center gap-4">
               <button className="p-2 hover:bg-white/10 rounded-full transition-colors"><Facebook size={20}/></button>
@@ -45,26 +44,26 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-headline font-bold text-lg mb-6 text-white">Logiciel</h4>
+            <h4 className="font-headline font-bold text-lg mb-6 text-white">{t.footer.software}</h4>
             <ul className="space-y-4 text-white/60">
-              <li><Link href="/modules" className="hover:text-white transition-colors">Modules</Link></li>
+              <li><Link href="/modules" className="hover:text-white transition-colors">{t.nav.modules}</Link></li>
               <li><Link href="#" className="hover:text-white transition-colors">Tarification</Link></li>
               <li><Link href="#" className="hover:text-white transition-colors">Démonstration</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-headline font-bold text-lg mb-6 text-white">Entreprise</h4>
+            <h4 className="font-headline font-bold text-lg mb-6 text-white">{t.footer.company}</h4>
             <ul className="space-y-4 text-white/60">
               <li><Link href="#" className="hover:text-white transition-colors">À propos</Link></li>
               <li><Link href="#" className="hover:text-white transition-colors">Recrutement</Link></li>
               <li><Link href="#" className="hover:text-white transition-colors">Blog</Link></li>
-              <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
+              <li><Link href="/contact" className="hover:text-white transition-colors">{t.nav.contact}</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-headline font-bold text-lg mb-6 text-white">Légal</h4>
+            <h4 className="font-headline font-bold text-lg mb-6 text-white">{t.footer.legal}</h4>
             <ul className="space-y-4 text-white/60">
               <li><Link href="/legal/privacy" className="hover:text-white transition-colors">Confidentialité</Link></li>
               <li><Link href="/legal/terms" className="hover:text-white transition-colors">CGU</Link></li>
@@ -76,9 +75,9 @@ export function Footer() {
 
         <div className="pt-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/40">
           <div className="flex flex-col gap-1">
-            <p>© {currentYear} KongoSchool Pro. Tous droits réservés.</p>
+            <p>© {currentYear} KongoSchool Pro. {t.footer.rights}</p>
             <p className="hover:text-white/70 transition-colors">
-              Conçu par <a href="https://itssdrc.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-white/20 hover:decoration-white/50">itssdrc.com</a>
+              {t.footer.designedBy} <a href="https://itssdrc.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-white/20 hover:decoration-white/50">itssdrc.com</a>
             </p>
           </div>
         </div>
