@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -19,12 +18,14 @@ export function Footer() {
             <Link href="/" className="flex items-center gap-3 group">
               <div className="relative w-12 h-12 bg-white rounded-xl overflow-hidden p-1">
                 <div className="relative w-full h-full rounded-lg overflow-hidden">
-                  <Image 
-                    src={logo?.imageUrl || "https://picsum.photos/seed/kongo-logo/200/200"} 
-                    alt="Logo" 
-                    fill
-                    className="object-cover"
-                  />
+                  {logo?.imageUrl && (
+                    <Image 
+                      src={logo.imageUrl} 
+                      alt="Logo" 
+                      fill
+                      className="object-cover"
+                    />
+                  )}
                 </div>
               </div>
               <span className="font-headline text-xl font-bold tracking-tight text-white">

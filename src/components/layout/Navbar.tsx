@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -11,6 +10,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 const navLinks = [
   { name: "Accueil", href: "#" },
   { name: "Modules", href: "#modules" },
+  { name: "Bénéfices", href: "#benefits" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -36,12 +36,14 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3 group">
           <div className="relative w-10 h-10 rounded-xl overflow-hidden group-hover:rotate-12 transition-transform duration-300">
-            <Image 
-              src={logo?.imageUrl || "https://picsum.photos/seed/kongo-logo/200/200"} 
-              alt="Logo" 
-              fill
-              className="object-cover"
-            />
+            {logo?.imageUrl && (
+              <Image 
+                src={logo.imageUrl} 
+                alt="Logo" 
+                fill
+                className="object-cover"
+              />
+            )}
           </div>
           <span className="font-headline text-xl font-bold tracking-tight text-primary">
             KongoSchool <span className="text-muted-foreground">Pro</span>
