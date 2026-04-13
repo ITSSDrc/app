@@ -95,9 +95,9 @@ export function Modules() {
                     setActiveModule(mod);
                   }
                 }}
-                className={`group block p-4 md:p-6 rounded-2xl transition-all duration-300 border animate-fade-in ${
+                className={`group block p-4 md:p-6 rounded-2xl transition-all duration-500 border animate-fade-in ${
                   activeModule.id === mod.id 
-                    ? "bg-primary text-white border-primary shadow-lg lg:scale-[1.05]" 
+                    ? "bg-primary text-white border-primary shadow-lg lg:scale-[1.05] ring-4 ring-primary/10" 
                     : "bg-secondary/50 text-foreground border-transparent hover:border-border hover:bg-white hover:scale-[1.02]"
                 }`}
                 style={{ animationDelay: `${index * 100}ms` }}
@@ -106,7 +106,7 @@ export function Modules() {
                   <div className={`p-2.5 md:p-3 rounded-xl transition-colors duration-300 ${
                     activeModule.id === mod.id ? "bg-white/20 text-white" : "bg-white text-primary shadow-sm"
                   }`}>
-                    <mod.icon size={20} className={`md:w-6 md:h-6 ${activeModule.id === mod.id ? "animate-pulse" : ""}`} />
+                    <mod.icon size={20} className={`md:w-6 md:h-6 ${activeModule.id === mod.id ? "animate-in zoom-in-50 duration-300" : ""}`} />
                   </div>
                   <div className="flex-1">
                     <h3 className="font-headline font-bold text-base md:text-lg">{mod.title}</h3>
@@ -125,7 +125,7 @@ export function Modules() {
           </div>
 
           <div className="lg:col-span-7 sticky top-24 md:top-32 animate-scale-in">
-            <Card className="overflow-hidden border-none shadow-xl md:shadow-2xl rounded-[1.5rem] md:rounded-[2rem] bg-secondary group">
+            <Card className="overflow-hidden border-none shadow-xl md:shadow-2xl rounded-[1.5rem] md:rounded-[2rem] bg-secondary group transition-all duration-500">
               <div className="relative h-48 md:h-80 overflow-hidden">
                 <Image 
                   src={PlaceHolderImages?.find(img => img.id === activeModule.imageId)?.imageUrl || "https://picsum.photos/seed/kongo2/600/400"}
@@ -137,23 +137,23 @@ export function Modules() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
                 <div className="absolute bottom-4 md:bottom-8 left-4 md:left-8 right-4 md:right-8 text-white transition-transform duration-500 transform group-hover:-translate-y-2">
-                   <h4 className="text-xl md:text-3xl font-headline font-bold">{activeModule.title}</h4>
+                   <h4 className="text-xl md:text-3xl font-headline font-bold animate-in slide-in-from-bottom-4 duration-500">{activeModule.title}</h4>
                 </div>
               </div>
               <div className="p-6 md:p-10 bg-white">
-                <p className="text-sm md:text-lg text-muted-foreground leading-relaxed font-body mb-6 md:mb-8">
+                <p className="text-sm md:text-lg text-muted-foreground leading-relaxed font-body mb-6 md:mb-8 animate-in fade-in duration-700">
                   {activeModule.description}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 mb-6 md:mb-8">
                   {activeModule.features.map((feature, idx) => (
-                    <div key={idx} className="flex items-center gap-3 text-primary font-medium group/feat text-xs md:text-base">
+                    <div key={idx} className="flex items-center gap-3 text-primary font-medium group/feat text-xs md:text-base animate-in slide-in-from-left-4" style={{ animationDelay: `${idx * 100}ms` }}>
                       <div className="h-1.5 w-1.5 md:h-2 md:w-2 bg-primary rounded-full group-hover/feat:scale-150 transition-transform duration-300"></div>
                       <span className="group-hover/feat:translate-x-1 transition-transform duration-300">{feature}</span>
                     </div>
                   ))}
                 </div>
                 <Link href={activeModule.href}>
-                  <Button className="w-full h-12 rounded-xl group" variant="outline">
+                  <Button className="w-full h-12 rounded-xl group hover:bg-primary hover:text-white transition-all" variant="outline">
                     Explorer le module <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </Link>

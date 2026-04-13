@@ -72,23 +72,34 @@ export function Navbar() {
           className="md:hidden text-primary transition-transform active:scale-90"
           onClick={() => setIsOpen(!isOpen)}
         >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
+          {isOpen ? <X size={24} className="animate-in spin-in-90" /> : <Menu size={24} className="animate-in fade-in zoom-in" />}
         </button>
       </div>
 
-      {/* Mobile Nav */}
-      <div className={`md:hidden absolute top-full left-0 right-0 bg-white border-t p-6 flex flex-col gap-4 shadow-xl transition-all duration-300 ${isOpen ? "translate-y-0 opacity-100 visible" : "-translate-y-4 opacity-0 invisible"}`}>
-        {navLinks.map((link) => (
+      {/* Mobile Nav Overlay */}
+      {isOpen && (
+        <div 
+          className="fixed inset-0 bg-black/20 backdrop-blur-sm z-[-1] md:hidden animate-in fade-in duration-300"
+          onClick={() => setIsOpen(false)}
+        />
+      )}
+
+      {/* Mobile Nav Menu */}
+      <div className={`md:hidden absolute top-full left-0 right-0 bg-white border-t p-6 flex flex-col gap-4 shadow-2xl transition-all duration-500 ease-out origin-top ${isOpen ? "translate-y-0 opacity-100 visible scale-100" : "-translate-y-10 opacity-0 invisible scale-95"}`}>
+        {navLinks.map((link, i) => (
           <Link 
             key={link.name} 
             href={link.href}
-            className="text-lg font-medium py-2 border-b border-secondary hover:pl-2 transition-all"
+            className={`text-lg font-medium py-3 border-b border-secondary hover:pl-2 transition-all duration-300 ${isOpen ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"}`}
+            style={{ transitionDelay: `${i * 50}ms` }}
             onClick={() => setIsOpen(false)}
           >
             {link.name}
           </Link>
         ))}
-        <Button className="w-full mt-4 rounded-xl py-6 text-lg transition-transform hover:scale-[1.02]">Essai Gratuit</Button>
+        <Button className={`w-full mt-4 rounded-xl py-6 text-lg transition-all duration-500 ${isOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`} style={{ transitionDelay: '300ms' }}>
+          Essai Gratuit
+        </Button>
       </div>
     </nav>
   );
