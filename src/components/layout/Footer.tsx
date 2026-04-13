@@ -48,14 +48,14 @@ export function Footer() {
             <ul className="space-y-4 text-white/60">
               <li><Link href="/modules" className="hover:text-white transition-colors">{t.nav.modules}</Link></li>
               <li><Link href="#" className="hover:text-white transition-colors">Tarification</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Démonstration</Link></li>
+              <li><Link href="/tout-savoir" className="hover:text-white transition-colors">{t.nav.learnMore}</Link></li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-headline font-bold text-lg mb-6 text-white">{t.footer.company}</h4>
             <ul className="space-y-4 text-white/60">
-              <li><Link href="#" className="hover:text-white transition-colors">À propos</Link></li>
+              <li><Link href="/a-propos" className="hover:text-white transition-colors">{t.nav.about}</Link></li>
               <li><Link href="#" className="hover:text-white transition-colors">Recrutement</Link></li>
               <li><Link href="#" className="hover:text-white transition-colors">Blog</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors">{t.nav.contact}</Link></li>

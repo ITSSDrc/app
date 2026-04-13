@@ -25,7 +25,7 @@ export function Navbar() {
     { name: t.nav.home, href: "/" },
     { name: t.nav.modules, href: "/modules" },
     { name: t.nav.learnMore, href: "/tout-savoir" },
-    { name: t.nav.benefits, href: "/#benefits" },
+    { name: t.nav.about, href: "/a-propos" },
     { name: t.nav.contact, href: "/contact" },
   ];
 

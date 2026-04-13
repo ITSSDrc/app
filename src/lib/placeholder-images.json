@@ -47,6 +47,12 @@
       "description": "Capture d'écran Mobile - Messagerie",
       "imageUrl": "/mob-chat.jpg",
       "imageHint": "mobile chat"
+    },
+    {
+      "id": "team-culture",
+      "description": "Culture d'équipe et innovation",
+      "imageUrl": "https://picsum.photos/seed/team1/1200/600",
+      "imageHint": "modern office"
     }
   ]
 }

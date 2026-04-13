@@ -6,6 +6,7 @@ export type TranslationDict = {
     learnMore: string;
     benefits: string;
     contact: string;
+    about: string;
     freeTrial: string;
   };
   hero: {
@@ -47,6 +48,19 @@ export type TranslationDict = {
       savings: { title: string; desc: string };
     };
     extra: string[];
+  };
+  about: {
+    badge: string;
+    title: string;
+    titleAlt: string;
+    description: string;
+    mission: { title: string; desc: string };
+    vision: { title: string; desc: string };
+    team: {
+      title: string;
+      desc: string;
+      members: { name: string; role: string; bio: string }[];
+    };
   };
   contact: {
     badge: string;
@@ -96,6 +110,7 @@ export const translations: Record<'fr' | 'en', TranslationDict> = {
       learnMore: "Tout savoir",
       benefits: "Bénéfices",
       contact: "Contact",
+      about: "À propos",
       freeTrial: "Essai Gratuit",
     },
     hero: {
@@ -163,6 +178,29 @@ export const translations: Record<'fr' | 'en', TranslationDict> = {
         "Exports PDF et rapports financiers complets"
       ],
     },
+    about: {
+      badge: "L'Humain au cœur du Digital",
+      title: "L'Équipe derrière",
+      titleAlt: "KongoSchool Pro",
+      description: "Passionnés par l'éducation et la technologie, nous concevons des solutions pour l'avenir de la jeunesse congolaise.",
+      mission: {
+        title: "Notre Mission",
+        desc: "Transformer la gestion scolaire en RDC par des outils numériques innovants qui libèrent le potentiel des éducateurs."
+      },
+      vision: {
+        title: "Notre Vision",
+        desc: "Devenir le partenaire technologique de référence pour chaque établissement d'excellence en Afrique centrale."
+      },
+      team: {
+        title: "Nos Experts",
+        desc: "Une équipe pluridisciplinaire basée à Kinshasa, alliant expertise technique et compréhension du terrain.",
+        members: [
+          { name: "ITSS DRC", role: "Maître d'œuvre", bio: "Leader en solutions informatiques innovantes en République Démocratique du Congo." },
+          { name: "Direction Technique", role: "Ingénierie Logicielle", bio: "Experts en architecture cloud et sécurité des données scolaires." },
+          { name: "Support Client", role: "Accompagnement", bio: "Dédiés à la réussite de chaque établissement partenaire." }
+        ]
+      }
+    },
     contact: {
       badge: "Nous sommes à votre écoute",
       title: "Prêt à",
@@ -209,6 +247,7 @@ export const translations: Record<'fr' | 'en', TranslationDict> = {
       learnMore: "Learn More",
       benefits: "Benefits",
       contact: "Contact",
+      about: "About Us",
       freeTrial: "Free Trial",
     },
     hero: {
@@ -275,6 +314,29 @@ export const translations: Record<'fr' | 'en', TranslationDict> = {
         "Responsive Mobile & Desktop interface",
         "PDF exports and complete financial reports"
       ],
+    },
+    about: {
+      badge: "Humanity at the core of Digital",
+      title: "The Team behind",
+      titleAlt: "KongoSchool Pro",
+      description: "Passionate about education and technology, we design solutions for the future of Congolese youth.",
+      mission: {
+        title: "Our Mission",
+        desc: "Transform school management in DRC through innovative digital tools that unleash the potential of educators."
+      },
+      vision: {
+        title: "Our Vision",
+        desc: "Become the benchmark technological partner for every institution of excellence in Central Africa."
+      },
+      team: {
+        title: "Our Experts",
+        desc: "A multidisciplinary team based in Kinshasa, combining technical expertise with local understanding.",
+        members: [
+          { name: "ITSS DRC", role: "Project Manager", bio: "Leader in innovative IT solutions in the Democratic Republic of Congo." },
+          { name: "Technical Direction", role: "Software Engineering", bio: "Experts in cloud architecture and school data security." },
+          { name: "Customer Support", role: "Success Partners", bio: "Dedicated to the success of every partner institution." }
+        ]
+      }
     },
     contact: {
       badge: "We are listening",
