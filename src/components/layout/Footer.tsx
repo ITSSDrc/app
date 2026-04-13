@@ -66,10 +66,10 @@ export function Footer() {
           <div>
             <h4 className="font-headline font-bold text-lg mb-6 text-white">Légal</h4>
             <ul className="space-y-4 text-white/60">
-              <li><Link href="#" className="hover:text-white transition-colors">Confidentialité</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">CGU</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Cookies</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Sécurité</Link></li>
+              <li><Link href="/legal/privacy" className="hover:text-white transition-colors">Confidentialité</Link></li>
+              <li><Link href="/legal/terms" className="hover:text-white transition-colors">CGU</Link></li>
+              <li><Link href="/legal/cookies" className="hover:text-white transition-colors">Cookies</Link></li>
+              <li><Link href="/legal/security" className="hover:text-white transition-colors">Sécurité</Link></li>
             </ul>
           </div>
         </div>
