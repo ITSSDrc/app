@@ -91,7 +91,7 @@ export default function ToutSavoirPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-8 group relative overflow-hidden rounded-[2.5rem] border-[12px] border-secondary shadow-2xl animate-scale-in">
               <Image 
-                src={winImg1?.imageUrl || "/win-dash.jpg"} 
+                src={winImg1?.imageUrl || "/win-dash.png"} 
                 alt="Dashboard Windows" 
                 width={1200}
                 height={800}
