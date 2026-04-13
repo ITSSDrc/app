@@ -35,6 +35,49 @@ export type TranslationDict = {
       discipline: { title: string; desc: string; feat: string[] };
     };
   };
+  benefits: {
+    title: string;
+    titleAlt: string;
+    description: string;
+    items: {
+      time: { title: string; desc: string };
+      errors: { title: string; desc: string };
+      transparency: { title: string; desc: string };
+      security: { title: string; desc: string };
+      savings: { title: string; desc: string };
+    };
+    extra: string[];
+  };
+  contact: {
+    badge: string;
+    title: string;
+    titleAlt: string;
+    description: string;
+    form: {
+      name: string;
+      school: string;
+      email: string;
+      message: string;
+      send: string;
+      placeholder: {
+        name: string;
+        school: string;
+        email: string;
+        message: string;
+      };
+    };
+    info: {
+      email: string;
+      phone: string;
+      address: string;
+    };
+  };
+  legal: {
+    privacy: { title: string; badge: string };
+    terms: { title: string; badge: string };
+    cookies: { title: string; badge: string };
+    security: { title: string; badge: string };
+  };
   footer: {
     desc: string;
     software: string;
@@ -102,6 +145,54 @@ export const translations: Record<'fr' | 'en', TranslationDict> = {
         },
       },
     },
+    benefits: {
+      title: "Pourquoi choisir",
+      titleAlt: "KongoSchool Pro ?",
+      description: "Plus qu'un logiciel, c'est un partenaire stratégique pour l'excellence scolaire et administrative de votre établissement.",
+      items: {
+        time: { title: "Gain de temps", desc: "Fin des saisies redondantes et calculs automatiques des moyennes. Génération instantanée des bulletins." },
+        errors: { title: "Réduction des erreurs", desc: "Validation des saisies et calculs automatisés pour garantir une traçabilité parfaite." },
+        transparency: { title: "Transparence", desc: "Parents informés en temps réel avec un accès aux résultats à distance pour un meilleur suivi." },
+        security: { title: "Sécurité des données", desc: "Sauvegarde automatique et accès contrôlé par rôles pour protéger vos informations." },
+        savings: { title: "Économies", desc: "Réduction massive des impressions papier et optimisation du temps administratif." },
+      },
+      extra: [
+        "Architecture flexible (Inscriptions vs Permanent)",
+        "Approche multi-niveaux (Maternelle à Secondaire)",
+        "Interface responsive Mobile & Desktop",
+        "Exports PDF et rapports financiers complets"
+      ],
+    },
+    contact: {
+      badge: "Nous sommes à votre écoute",
+      title: "Prêt à",
+      titleAlt: "Digitaliser Votre École ?",
+      description: "Notre équipe est à votre disposition pour une démonstration personnalisée ou pour répondre à vos questions.",
+      form: {
+        name: "Nom Complet",
+        school: "Établissement",
+        email: "Email Professionnel",
+        message: "Votre Message",
+        send: "Envoyer le message",
+        placeholder: {
+          name: "Jean Dupont",
+          school: "Lycée de Kinshasa",
+          email: "directeur@ecole.cd",
+          message: "Comment pouvons-nous vous aider ?",
+        },
+      },
+      info: {
+        email: "Email",
+        phone: "Téléphone",
+        address: "Siège Social",
+      },
+    },
+    legal: {
+      privacy: { title: "Politique de Confidentialité", badge: "Protection des données" },
+      terms: { title: "Conditions Générales d'Utilisation", badge: "Cadre légal" },
+      cookies: { title: "Politique relative aux Cookies", badge: "Gestion des cookies" },
+      security: { title: "Sécurité des Données", badge: "Infrastructure sécurisée" },
+    },
     footer: {
       desc: "La solution de gestion scolaire numéro 1 en République Démocratique du Congo, conçue pour l'excellence scolaire.",
       software: "Logiciel",
@@ -166,6 +257,54 @@ export const translations: Record<'fr' | 'en', TranslationDict> = {
           feat: ["Behavioral tracking", "Sanction history", "Disciplinary reports"],
         },
       },
+    },
+    benefits: {
+      title: "Why choose",
+      titleAlt: "KongoSchool Pro ?",
+      description: "More than just software, it's a strategic partner for the academic and administrative excellence of your school.",
+      items: {
+        time: { title: "Save Time", desc: "No more redundant entries and automatic calculations. Instant report generation." },
+        errors: { title: "Error Reduction", desc: "Input validation and automated calculations to ensure perfect traceability." },
+        transparency: { title: "Transparency", desc: "Parents informed in real-time with remote access to results for better follow-up." },
+        security: { title: "Data Security", desc: "Automatic backups and role-based access to protect your sensitive information." },
+        savings: { title: "Savings", desc: "Massive reduction in paper printing and optimization of administrative time." },
+      },
+      extra: [
+        "Flexible architecture (Enrollment vs Permanent)",
+        "Multi-level approach (K-12 support)",
+        "Responsive Mobile & Desktop interface",
+        "PDF exports and complete financial reports"
+      ],
+    },
+    contact: {
+      badge: "We are listening",
+      title: "Ready to",
+      titleAlt: "Digitize Your School?",
+      description: "Our team is at your disposal for a personalized demonstration or to answer your questions.",
+      form: {
+        name: "Full Name",
+        school: "School Name",
+        email: "Professional Email",
+        message: "Your Message",
+        send: "Send Message",
+        placeholder: {
+          name: "John Doe",
+          school: "Kinshasa High School",
+          email: "director@school.cd",
+          message: "How can we help you?",
+        },
+      },
+      info: {
+        email: "Email",
+        phone: "Phone",
+        address: "Headquarters",
+      },
+    },
+    legal: {
+      privacy: { title: "Privacy Policy", badge: "Data Protection" },
+      terms: { title: "Terms of Use", badge: "Legal Framework" },
+      cookies: { title: "Cookies Policy", badge: "Cookie Management" },
+      security: { title: "Data Security", badge: "Secure Infrastructure" },
     },
     footer: {
       desc: "The #1 school management solution in the Democratic Republic of Congo, designed for academic excellence.",
