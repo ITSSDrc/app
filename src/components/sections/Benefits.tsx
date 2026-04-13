@@ -8,13 +8,16 @@ import {
   Eye, 
   Lock, 
   TrendingDown,
-  CheckCircle
+  CheckCircle,
+  Smartphone,
+  Layers,
+  Layout
 } from "lucide-react";
 
 const benefits = [
   {
     title: "Gain de temps",
-    description: "Fin des saisies manuelles redondantes. Génération instantanée des bulletins et calculs automatiques.",
+    description: "Fin des saisies redondantes et calculs automatiques des moyennes. Génération instantanée des bulletins PDF.",
     icon: Zap,
     color: "text-amber-500",
     bg: "bg-amber-50"
@@ -28,7 +31,7 @@ const benefits = [
   },
   {
     title: "Transparence",
-    description: "Parents informés en temps réel et accès aux résultats à distance pour un meilleur suivi.",
+    description: "Parents informés en temps réel avec un accès aux résultats à distance pour un meilleur suivi.",
     icon: Eye,
     color: "text-blue-500",
     bg: "bg-blue-50"
@@ -51,10 +54,10 @@ const benefits = [
 
 export function Benefits() {
   return (
-    <section className="section-padding bg-secondary/30">
+    <section className="section-padding bg-secondary/30 overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
-          <div>
+          <div className="animate-fade-in-right">
             <h2 className="text-4xl md:text-5xl font-headline font-bold text-primary mb-6">
               Pourquoi choisir <br />
               <span className="text-muted-foreground">KongoSchool Pro ?</span>
@@ -65,26 +68,27 @@ export function Benefits() {
             </p>
             <div className="space-y-4">
               {[
-                "Architecture flexible (Inscriptions vs Permanent)",
-                "Approche multi-niveaux (Maternelle à Secondaire)",
-                "Interface responsive Mobile & Desktop",
-                "Exports PDF et rapports financiers complets"
-              ].map((point, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <CheckCircle className="text-success" size={20} />
-                  <span className="font-medium text-primary">{point}</span>
+                { text: "Architecture flexible (Inscriptions vs Permanent)", icon: Layers },
+                { text: "Approche multi-niveaux (Maternelle à Secondaire)", icon: Layout },
+                { text: "Interface responsive Mobile & Desktop", icon: Smartphone },
+                { text: "Exports PDF et rapports financiers complets", icon: CheckCircle }
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-3 group animate-fade-in" style={{ animationDelay: `${i * 150}ms` }}>
+                  <item.icon className="text-success group-hover:scale-110 transition-transform" size={20} />
+                  <span className="font-medium text-primary group-hover:translate-x-1 transition-transform">{item.text}</span>
                 </div>
               ))}
             </div>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 animate-scale-in">
             {benefits.map((benefit, i) => (
               <div 
                 key={i} 
-                className={`p-8 rounded-3xl bg-white border border-border/50 shadow-sm hover:shadow-md transition-shadow ${i === 0 ? "sm:col-span-2" : ""}`}
+                style={{ animationDelay: `${i * 100}ms` }}
+                className={`p-8 rounded-3xl bg-white border border-border/50 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 animate-fade-in ${i === 0 ? "sm:col-span-2" : ""}`}
               >
-                <div className={`${benefit.bg} ${benefit.color} p-3 rounded-2xl w-fit mb-4`}>
+                <div className={`${benefit.bg} ${benefit.color} p-3 rounded-2xl w-fit mb-4 group-hover:scale-110 transition-transform`}>
                   <benefit.icon size={24} />
                 </div>
                 <h3 className="text-xl font-bold text-primary mb-2 font-headline">{benefit.title}</h3>
