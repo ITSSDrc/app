@@ -35,7 +35,7 @@ export function Footer() {
             </Link>
             <p className="text-white/60 font-body leading-relaxed">
               La solution de gestion scolaire numéro 1 en Afrique Centrale, 
-              conçue pour l'excellence académique.
+              conçue pour l'excellence scolaire.
             </p>
             <div className="flex items-center gap-4">
               <button className="p-2 hover:bg-white/10 rounded-full transition-colors"><Facebook size={20}/></button>

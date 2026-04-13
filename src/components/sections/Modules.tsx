@@ -19,9 +19,9 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const modules = [
   {
-    id: "academic",
-    title: "Module Académique",
-    href: "/modules/academic",
+    id: "scolaire",
+    title: "Module Scolaire",
+    href: "/modules/scolaire",
     description: "Gestion complète des niveaux (Maternelle, Primaire, Secondaire), saisie des notes (P1, P2, Examen) et génération automatique de bulletins PDF.",
     features: ["Configuration matières/coefficients", "Calcul automatique moyennes", "Multi-niveaux (Mat, Pri, Sec)"],
     icon: GraduationCap,

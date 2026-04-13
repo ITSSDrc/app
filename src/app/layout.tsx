@@ -4,7 +4,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'KongoSchool Pro - Logiciel de Gestion Scolaire Ultra-Moderne',
-  description: 'Simplifiez la gestion de votre établissement avec KongoSchool Pro. Modules intelligents, IA intégrée et design élégant.',
+  description: 'Simplifiez la gestion de votre établissement avec KongoSchool Pro. Modules intelligents et design élégant.',
 };
 
 export default function RootLayout({

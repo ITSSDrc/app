@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -68,7 +69,7 @@ export default function DisciplinePage() {
           <div className="bg-primary text-white rounded-[3rem] p-12 text-center animate-fade-in shadow-2xl overflow-hidden relative">
             <div className="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-1/2 -translate-x-1/2"></div>
             <h2 className="text-3xl font-headline font-bold mb-6 relative z-10">Favorisez un climat d'apprentissage serein</h2>
-            <p className="text-white/80 max-w-2xl mx-auto mb-8 text-lg font-body relative z-10">Une gestion disciplinaire transparente réduit les conflits et améliore les résultats académiques.</p>
+            <p className="text-white/80 max-w-2xl mx-auto mb-8 text-lg font-body relative z-10">Une gestion disciplinaire transparente réduit les conflits et améliore les résultats scolaires.</p>
             <Button size="lg" variant="secondary" className="rounded-full px-12 h-16 text-lg font-bold hover:scale-105 transition-transform relative z-10">En savoir plus</Button>
           </div>
         </div>
