@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -58,7 +59,7 @@ export function Footer() {
               <li><Link href="#" className="hover:text-white transition-colors">À propos</Link></li>
               <li><Link href="#" className="hover:text-white transition-colors">Recrutement</Link></li>
               <li><Link href="#" className="hover:text-white transition-colors">Blog</Link></li>
-              <li><Link href="/#contact" className="hover:text-white transition-colors">Contact</Link></li>
+              <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
             </ul>
           </div>
 
