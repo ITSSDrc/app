@@ -1,7 +1,7 @@
 
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
@@ -12,8 +12,18 @@ import { Card } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useLanguage } from "@/context/language-context";
 
+interface Star {
+  id: number;
+  top: string;
+  right: string;
+  delay: string;
+  duration: string;
+  width: string;
+}
+
 export default function ToutSavoirPage() {
   const { t } = useLanguage();
+  const [stars, setStars] = useState<Star[]>([]);
   
   const winImg1 = PlaceHolderImages.find(img => img.id === "win-dash");
   const winImg2 = PlaceHolderImages.find(img => img.id === "win-finance");
@@ -25,6 +35,18 @@ export default function ToutSavoirPage() {
 
   const galleryImages = PlaceHolderImages.filter(img => img.id.startsWith("win") || img.id.startsWith("mob"));
 
+  useEffect(() => {
+    const newStars = [...Array(15)].map((_, i) => ({
+      id: i,
+      top: `${Math.random() * 90}%`,
+      right: `-${Math.random() * 40}%`,
+      delay: `${Math.random() * 5}s`,
+      duration: `${1.5 + Math.random() * 3}s`,
+      width: `${200 + Math.random() * 400}px`
+    }));
+    setStars(newStars);
+  }, []);
+
   const mobileScreens = [
     { img: mobImg1, title: t.details.mobile.screens.dash.title, desc: t.details.mobile.screens.dash.desc },
     { img: mobImg2, title: t.details.mobile.screens.grades.title, desc: t.details.mobile.screens.grades.desc },
@@ -35,14 +57,31 @@ export default function ToutSavoirPage() {
     <main className="min-h-screen bg-background">
       <Navbar />
       
-      {/* Hero Section Immersive avec défilement interposé */}
-      <section className="pt-40 pb-32 px-6 relative overflow-hidden flex items-center justify-center min-h-[80vh]">
-        {/* Background Marquee Rows */}
-        <div className="absolute inset-0 -z-10 opacity-[0.12] pointer-events-none overflow-hidden flex flex-col justify-center gap-12">
-          {/* Row 1: Left to Right */}
-          <div className="flex gap-8 animate-scroll whitespace-nowrap">
-            {[...galleryImages, ...galleryImages].map((img, i) => (
-              <div key={i} className="relative w-[450px] h-[280px] rounded-[2.5rem] overflow-hidden shrink-0 shadow-2xl border-4 border-white/20 rotate-2">
+      {/* Hero Section Immersive */}
+      <section className="pt-40 pb-32 px-6 relative overflow-hidden flex items-center justify-center min-h-[85vh] hero-gradient">
+        {/* Shooting Stars Background */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
+          {stars.map((star) => (
+            <div
+              key={star.id}
+              className="absolute bg-gradient-to-l from-primary/60 via-primary/20 to-transparent h-[2px] animate-shooting-star"
+              style={{
+                top: star.top,
+                right: star.right,
+                width: star.width,
+                animationDelay: star.delay,
+                animationDuration: star.duration
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Overlapping Marquee Background */}
+        <div className="absolute inset-0 -z-20 opacity-[0.15] pointer-events-none overflow-hidden flex flex-col justify-center gap-4">
+          {/* Row 1: Overlapping left to right */}
+          <div className="flex -ml-20 animate-scroll whitespace-nowrap">
+            {[...galleryImages, ...galleryImages, ...galleryImages].map((img, i) => (
+              <div key={i} className="relative w-[400px] h-[250px] rounded-[3rem] overflow-hidden shrink-0 shadow-2xl border-4 border-white/30 -ml-32 rotate-3 hover:z-50 transition-all duration-500">
                 <Image 
                   src={img.imageUrl} 
                   fill 
@@ -52,10 +91,10 @@ export default function ToutSavoirPage() {
               </div>
             ))}
           </div>
-          {/* Row 2: Right to Left */}
-          <div className="flex gap-8 animate-scroll-reverse whitespace-nowrap">
-            {[...galleryImages, ...galleryImages].map((img, i) => (
-              <div key={i} className="relative w-[450px] h-[280px] rounded-[2.5rem] overflow-hidden shrink-0 shadow-2xl border-4 border-white/20 -rotate-2">
+          {/* Row 2: Overlapping right to left */}
+          <div className="flex -ml-20 animate-scroll-reverse whitespace-nowrap">
+            {[...galleryImages, ...galleryImages, ...galleryImages].map((img, i) => (
+              <div key={i} className="relative w-[400px] h-[250px] rounded-[3rem] overflow-hidden shrink-0 shadow-2xl border-4 border-white/30 -ml-32 -rotate-3 hover:z-50 transition-all duration-500">
                 <Image 
                   src={img.imageUrl} 
                   fill 
