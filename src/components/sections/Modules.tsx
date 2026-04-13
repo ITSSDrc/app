@@ -3,21 +3,25 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { 
   GraduationCap, 
   UserCheck, 
   Wallet, 
   MessageSquare, 
   ShieldAlert,
-  ChevronRight
+  ChevronRight,
+  ArrowRight
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const modules = [
   {
     id: "academic",
     title: "Module Académique",
+    href: "/modules/academic",
     description: "Gestion complète des niveaux (Maternelle, Primaire, Secondaire), saisie des notes (P1, P2, Examen) et génération automatique de bulletins PDF.",
     features: ["Configuration matières/coefficients", "Calcul automatique moyennes", "Multi-niveaux (Mat, Pri, Sec)"],
     icon: GraduationCap,
@@ -26,6 +30,7 @@ const modules = [
   {
     id: "attendance",
     title: "Module Présence",
+    href: "/modules/attendance",
     description: "Pointage quotidien des élèves, suivi rigoureux des retards et statistiques de présence par classe ou par période.",
     features: ["Justification des absences", "Statistiques temps réel", "Alertes automatiques"],
     icon: UserCheck,
@@ -34,6 +39,7 @@ const modules = [
   {
     id: "finance",
     title: "Module Financier",
+    href: "/modules/finance",
     description: "Gestion des frais annuels et mensualisation. Suivi des encaissements, dettes et édition instantanée des reçus.",
     features: ["Mensualisation des paiements", "Journal de caisse", "Suivi des dettes"],
     icon: Wallet,
@@ -42,6 +48,7 @@ const modules = [
   {
     id: "communication",
     title: "Communication",
+    href: "/modules/communication",
     description: "Annonces publiques, messagerie interne et notifications en temps réel pour une transparence totale avec les parents.",
     features: ["Annonces publiques", "Messagerie interne", "Notifications push"],
     icon: MessageSquare,
@@ -50,6 +57,7 @@ const modules = [
   {
     id: "discipline",
     title: "Module Discipline",
+    href: "/modules/discipline",
     description: "Enregistrement des incidents et suivi des sanctions avec communication automatique aux parents.",
     features: ["Suivi comportemental", "Historique sanctions", "Rapports disciplinaires"],
     icon: ShieldAlert,
@@ -128,7 +136,7 @@ export function Modules() {
                 <p className="text-lg text-muted-foreground leading-relaxed font-body mb-8">
                   {activeModule.description}
                 </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
                   {activeModule.features.map((feature, idx) => (
                     <div key={idx} className="flex items-center gap-3 text-primary font-medium group/feat">
                       <div className="h-2 w-2 bg-primary rounded-full group-hover/feat:scale-150 transition-transform duration-300"></div>
@@ -136,6 +144,11 @@ export function Modules() {
                     </div>
                   ))}
                 </div>
+                <Link href={activeModule.href}>
+                  <Button className="w-full h-12 rounded-xl group" variant="outline">
+                    Explorer le module <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
               </div>
             </Card>
           </div>
