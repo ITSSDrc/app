@@ -8,33 +8,45 @@
     },
     {
       "id": "hero-school",
-      "description": "Image principale de présentation personnalisée",
+      "description": "Image principale de présentation",
       "imageUrl": "/image1.jpg",
       "imageHint": "school building"
     },
     {
-      "id": "student-management",
-      "description": "Digital student records interface",
-      "imageUrl": "https://picsum.photos/seed/kongo2/600/400",
-      "imageHint": "digital records"
+      "id": "win-dash",
+      "description": "Capture d'écran Windows - Tableau de bord",
+      "imageUrl": "/win-dash.jpg",
+      "imageHint": "software dashboard"
     },
     {
-      "id": "scheduling",
-      "description": "School timetable and calendar view",
-      "imageUrl": "https://picsum.photos/seed/kongo3/600/400",
-      "imageHint": "calendar interface"
+      "id": "win-finance",
+      "description": "Capture d'écran Windows - Finance",
+      "imageUrl": "/win-finance.jpg",
+      "imageHint": "finance screen"
     },
     {
-      "id": "grades",
-      "description": "Academic performance charts and reports",
-      "imageUrl": "https://picsum.photos/seed/kongo4/600/400",
-      "imageHint": "data dashboard"
+      "id": "win-reports",
+      "description": "Capture d'écran Windows - Rapports",
+      "imageUrl": "/win-reports.jpg",
+      "imageHint": "data charts"
     },
     {
-      "id": "communication",
-      "description": "Parent teacher messaging mobile app",
-      "imageUrl": "https://picsum.photos/seed/kongo5/600/400",
-      "imageHint": "messaging app"
+      "id": "mob-dash",
+      "description": "Capture d'écran Mobile - Accueil",
+      "imageUrl": "/mob-dash.jpg",
+      "imageHint": "mobile dashboard"
+    },
+    {
+      "id": "mob-grades",
+      "description": "Capture d'écran Mobile - Notes",
+      "imageUrl": "/mob-grades.jpg",
+      "imageHint": "mobile grades"
+    },
+    {
+      "id": "mob-chat",
+      "description": "Capture d'écran Mobile - Messagerie",
+      "imageUrl": "/mob-chat.jpg",
+      "imageHint": "mobile chat"
     }
   ]
 }
