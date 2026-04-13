@@ -2,6 +2,12 @@
 {
   "placeholderImages": [
     {
+      "id": "logo",
+      "description": "KongoSchool Pro Logo",
+      "imageUrl": "https://picsum.photos/seed/kongo-logo/200/200",
+      "imageHint": "school logo"
+    },
+    {
       "id": "hero-school",
       "description": "Modern school building architecture",
       "imageUrl": "https://picsum.photos/seed/kongo1/1200/800",

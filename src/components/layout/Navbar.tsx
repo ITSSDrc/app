@@ -3,8 +3,10 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, GraduationCap } from "lucide-react";
+import Image from "next/image";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const navLinks = [
   { name: "Accueil", href: "#" },
@@ -15,6 +17,7 @@ const navLinks = [
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const logo = PlaceHolderImages?.find(img => img.id === "logo");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,9 +34,14 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="bg-primary p-2 rounded-xl text-white group-hover:rotate-12 transition-transform duration-300">
-            < GraduationCap size={24} />
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="relative w-10 h-10 rounded-xl overflow-hidden group-hover:rotate-12 transition-transform duration-300">
+            <Image 
+              src={logo?.imageUrl || "https://picsum.photos/seed/kongo-logo/200/200"} 
+              alt="Logo" 
+              fill
+              className="object-cover"
+            />
           </div>
           <span className="font-headline text-xl font-bold tracking-tight text-primary">
             KongoSchool <span className="text-muted-foreground">Pro</span>

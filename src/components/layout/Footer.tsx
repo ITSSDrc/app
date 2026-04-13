@@ -3,19 +3,29 @@
 
 import React from "react";
 import Link from "next/link";
-import { GraduationCap, Facebook, Twitter, Linkedin } from "lucide-react";
+import Image from "next/image";
+import { Facebook, Twitter, Linkedin } from "lucide-react";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const logo = PlaceHolderImages?.find(img => img.id === "logo");
 
   return (
     <footer className="bg-primary text-white/90 pt-20 pb-10">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-16 border-b border-white/10">
           <div className="space-y-6">
-            <Link href="/" className="flex items-center gap-2 group">
-              <div className="bg-white p-2 rounded-xl text-primary">
-                <GraduationCap size={24} />
+            <Link href="/" className="flex items-center gap-3 group">
+              <div className="relative w-12 h-12 bg-white rounded-xl overflow-hidden p-1">
+                <div className="relative w-full h-full rounded-lg overflow-hidden">
+                  <Image 
+                    src={logo?.imageUrl || "https://picsum.photos/seed/kongo-logo/200/200"} 
+                    alt="Logo" 
+                    fill
+                    className="object-cover"
+                  />
+                </div>
               </div>
               <span className="font-headline text-xl font-bold tracking-tight text-white">
                 KongoSchool <span className="text-white/60">Pro</span>
