@@ -1,21 +1,40 @@
 
-# KongoSchool Pro - Logiciel de Gestion Scolaire
+# KongoSchool Pro - Logiciel de Gestion Scolaire Ultra-Moderne
 
-Cette application est un prototype moderne pour la gestion scolaire en RDC, construit avec Next.js 15, Tailwind CSS et Genkit AI.
+Cette application est une vitrine technologique pour la gestion scolaire en RDC, construite avec **Next.js 15**, **Tailwind CSS** et **Genkit AI**.
 
-## Déploiement sur Vercel
+## 🚀 Déploiement Pratique sur Vercel
 
-1.  **Poussez votre code sur GitHub/GitLab/Bitbucket.**
-2.  **Connectez-vous à [Vercel](https://vercel.com).**
-3.  **Importez le projet.**
-4.  **Configurez les variables d'environnement** :
-    *   `GEMINI_API_KEY` : Votre clé API Google AI (nécessaire pour l'explorateur AI).
-5.  **Déployez !**
+Suivez ces étapes pour mettre votre site en ligne en moins de 5 minutes :
 
-Le fichier `vercel.json` est déjà configuré pour optimiser le build.
+### 1. Préparation du Code
+Assurez-vous que votre code est poussé sur un dépôt Git (GitHub, GitLab ou Bitbucket).
 
-## Fonctionnalités Clés
-- Multilingue (FR/EN)
-- Modules Scolaire, Finance, Discipline, Communication, Présence.
-- Explorateur IA pour répondre aux questions des clients.
-- Interface responsive et immersive.
+### 2. Importation sur Vercel
+1. Connectez-vous à votre tableau de bord [Vercel](https://vercel.com).
+2. Cliquez sur **"Add New"** puis **"Project"**.
+3. Importez votre dépôt Git **KongoSchool Pro**.
+
+### 3. Configuration des Variables d'Environnement (Crucial)
+Dans l'onglet **Environment Variables** lors de la configuration du projet sur Vercel, ajoutez la clé suivante :
+*   `GEMINI_API_KEY` : Votre clé API Google AI (obtenue sur [Google AI Studio](https://aistudio.google.com/)). 
+    *C'est cette clé qui permet à l'IA de l'Explorer de fonctionner.*
+
+### 4. Déploiement
+Cliquez sur **"Deploy"**. Vercel va automatiquement builder votre application et vous fournir une URL publique (ex: `kongoschool-pro.vercel.app`).
+
+## ✨ Fonctionnalités Incluses
+- **Multilingue (FR/EN)** : Système de traduction dynamique.
+- **IA Intégrée** : Explorer AI pour répondre aux questions des prospects.
+- **Design Immersif** : Animations fluides, étoiles filantes et défilement horizontal.
+- **Pages Légales** : Confidentialité, CGU, Cookies et Sécurité.
+- **Responsive** : Optimisé pour Web, Windows et Mobile.
+
+## 🛠️ Stack Technique
+- **Framework** : Next.js 15 (App Router)
+- **UI** : Tailwind CSS + Shadcn UI
+- **IA** : Google Genkit + Gemini 1.5 Flash
+- **Icons** : Lucide React
+
+---
+*Développé par ITSS DRC pour l'excellence de l'éducation en RDC.*
